@@ -31,3 +31,6 @@ dist-ssr
 
 # TypeScript incremental build artifacts
 *.tsbuildinfo
+
+# Local scratch (render scripts, contact sheets) — never committed
+tmp/
