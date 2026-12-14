@@ -16,7 +16,24 @@ const MENU_ID = 'site-nav-menu';
 
 export default function SiteNav() {
   const [open, setOpen] = useState(false);
+  const [atTop, setAtTop] = useState(true);
   const { pathname } = useLocation();
+
+  useEffect(() => {
+    const update = () => setAtTop(window.scrollY < 8);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+
+  // The Playbook landing page's hero is #111111. At the top of that page the bar
+  // takes the same color so there is no seam; once scrolled, and on every other
+  // page, it is the usual translucent navy.
+  const seamless = atTop && pathname === '/';
+  const barClass = seamless
+    ? 'bg-[#111111] border-b border-transparent'
+    : 'bg-[#0f172a]/80 backdrop-blur-md border-b border-white/10';
+  const menuClass = seamless ? 'bg-[#111111]/95' : 'bg-[#0f172a]/95';
 
   // A link is "current" only when it points at a route, not an on-page anchor.
   const isCurrent = (to: string) => !to.includes('#') && pathname === to;
@@ -36,7 +53,7 @@ export default function SiteNav() {
     }`;
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-[#0f172a]/80 backdrop-blur-md border-b border-white/10">
+    <header className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${barClass}`}>
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <Link
           to="/"
@@ -79,7 +96,7 @@ export default function SiteNav() {
         <nav
           id={MENU_ID}
           aria-label="Main navigation"
-          className="md:hidden absolute top-16 inset-x-0 bg-[#0f172a]/95 backdrop-blur-md border-b border-white/10 px-6 py-6 flex flex-col gap-5"
+          className={`md:hidden absolute top-16 inset-x-0 ${menuClass} backdrop-blur-md border-b border-white/10 px-6 py-6 flex flex-col gap-5`}
         >
           {navLinks.map((link) => (
             <Link

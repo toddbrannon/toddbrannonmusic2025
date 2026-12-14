@@ -22,8 +22,9 @@ import p32w1600 from '../../assets/playbook/page-32-1600.jpg';
 import p37w800 from '../../assets/playbook/page-37-800.jpg';
 import p37w1600 from '../../assets/playbook/page-37-1600.jpg';
 import detailProgressions from '../../assets/playbook/detail-progressions.jpg';
+import detailProgressions2400 from '../../assets/playbook/detail-progressions-2400.jpg';
 import detailChordUpgrade from '../../assets/playbook/detail-chord-upgrade.jpg';
-import detailPracticePlan from '../../assets/playbook/detail-practice-plan.jpg';
+import detailChordUpgrade2400 from '../../assets/playbook/detail-chord-upgrade-2400.jpg';
 import toddStudioPortrait from '../../assets/live/ToddStudioInstructor.JPG';
 
 // Palette sampled from the PDF itself (page-04 number tiles, page-09 chord tiles).
@@ -73,36 +74,34 @@ const galleryPages: LightboxPage[] = [
 
 interface Part {
   number: number;
-  tone: 'green' | 'blue';
   heading: string;
   body: string;
   lessons?: string[];
 }
 
-// Tile colors follow the PDF's own pattern: 1, 4 and 5 are major (green), 2 and 3 minor (blue).
 const parts: Part[] = [
   {
-    number: 1, tone: 'green', heading: 'Think in numbers.',
+    number: 1, heading: 'Think in numbers.',
     body: 'Learn the major scale as numbers once, and every key starts to make sense.',
     lessons: ['The Major Scale by Numbers', 'Blues by Numbers'],
   },
   {
-    number: 2, tone: 'blue', heading: 'Learn patterns, not songs.',
+    number: 2, heading: 'Learn patterns, not songs.',
     body: 'The same few progressions run through rock, country, pop and worship. Learn them by number and play them in any key.',
     lessons: ['Numbers Become Chords', 'Chords by Numbers', 'Two Fingers Stay Home', 'Drone Chords', 'The Cmaj7 Progression', 'Tenths by Numbers'],
   },
   {
-    number: 3, tone: 'blue', heading: 'Less is more.',
+    number: 3, heading: 'Less is more.',
     body: 'Smaller chords and fewer notes sound cleaner, fit better with a band, and are easier to play.',
     lessons: ['Less Is More', 'Three-String Blues', 'The Middle Two Strings'],
   },
   {
-    number: 4, tone: 'green', heading: 'Play one chord in more places.',
+    number: 4, heading: 'Play one chord in more places.',
     body: 'Turn the shapes you know into richer 7th and 9th chords, all the way up the neck.',
     lessons: ['One Finger Away', 'The Nines Upgrade'],
   },
   {
-    number: 5, tone: 'green', heading: 'Practice with a plan.',
+    number: 5, heading: 'Practice with a plan.',
     body: 'A 15-minute routine and a tracker for all thirteen lessons.',
   },
 ];
@@ -124,6 +123,71 @@ const faqs = [
     a: "Look in your spam or Promotions folder for an email from Todd Brannon Music. You'll get the download after you click the confirm link.",
   },
 ];
+
+const closeups: { page: LightboxPage; caption: string }[] = [
+  {
+    caption: 'From p.9: four progressions behind thousands of songs.',
+    page: {
+      src: detailProgressions, srcSet: `${detailProgressions} 1200w, ${detailProgressions2400} 2400w`, width: 2400, height: 624,
+      caption: 'p.9: Four progressions behind thousands of songs.',
+      alt: 'Table of four chord progressions by number: 1-4-5, 1-5-6-4, 1-6-4-5 and 6-4-1-5, with the chords in C and G and the styles each one is heard in.',
+    },
+  },
+  {
+    caption: 'From p.17: the same progression with two fingers anchored.',
+    page: {
+      src: detailChordUpgrade, srcSet: `${detailChordUpgrade} 1200w, ${detailChordUpgrade2400} 2400w`, width: 2400, height: 850,
+      caption: 'p.17: The upgrade. Same progression, two fingers anchored.',
+      alt: 'Five chord diagrams showing G, Cadd9, Em7, Dsus4 and D with the ring finger and pinky anchored on the same two strings for every chord.',
+    },
+  },
+];
+
+const practicePlan = [
+  { minutes: '2 min', title: 'Warm up', body: 'Play something you already know, slowly. Get your hands moving and your ears on.' },
+  { minutes: '5 min', title: 'New move', body: "The one new shape, pattern or phrase from this week's lesson. Slow enough to play it clean." },
+  { minutes: '5 min', title: 'Apply it', body: 'Use the new move in a progression or over a backing track. This is where it becomes music.' },
+  { minutes: '3 min', title: 'Play', body: 'Play straight through without stopping, mistakes and all. Finishing matters more than fixing.' },
+];
+
+/**
+ * A close-up crop from the PDF. Below the sm breakpoint the image is shown at
+ * about twice the screen width inside a horizontal scroller so the small text
+ * stays readable; at every size, tapping it opens the lightbox.
+ */
+function Closeup({ page, caption, onOpen }: { page: LightboxPage; caption: string; onOpen: (page: LightboxPage) => void }) {
+  return (
+    <figure className="min-w-0 overflow-hidden rounded-xl bg-white p-3 shadow-md ring-1 ring-black/5">
+      <div className="relative">
+        <div className="overflow-x-auto sm:overflow-visible">
+          <button
+            type="button"
+            onClick={() => onOpen(page)}
+            aria-label={`${page.caption} Open larger view.`}
+            className="block w-[190vw] max-w-none cursor-zoom-in rounded-md sm:w-full"
+          >
+            <img
+              src={page.src}
+              srcSet={page.srcSet}
+              sizes="(min-width: 1024px) 40vw, (min-width: 640px) 90vw, 190vw"
+              alt={page.alt}
+              width={page.width}
+              height={page.height}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full"
+            />
+          </button>
+        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-white to-transparent sm:hidden" />
+      </div>
+      <figcaption className="mt-2 flex items-center justify-between gap-3 text-xs text-[#555555]">
+        <span>{caption}</span>
+        <span aria-hidden="true" className="shrink-0 font-semibold text-[#1DAA67] sm:hidden">Swipe →</span>
+      </figcaption>
+    </figure>
+  );
+}
 
 // React 18 doesn't type fetchpriority; the lowercase attribute passes through to the DOM.
 const highPriority = { fetchpriority: 'high' } as Record<string, string>;
@@ -215,7 +279,7 @@ export default function PlaybookLanding() {
         {/* ───────────── What's inside ───────────── */}
         <section aria-labelledby="inside-heading" className="bg-[#F9F8FC] px-6 py-16 sm:py-20">
           <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
-            <div>
+            <div className="min-w-0">
               <h2 id="inside-heading" className="text-3xl font-bold tracking-tight sm:text-4xl">
                 Five ideas. Thirteen lessons.
               </h2>
@@ -224,9 +288,7 @@ export default function PlaybookLanding() {
                   <li key={part.number} className="flex gap-4">
                     <span
                       aria-hidden="true"
-                      className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-lg font-bold text-white ${
-                        part.tone === 'green' ? 'bg-[#1DAA67]' : 'bg-[#2F7CEF]'
-                      }`}
+                      className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#1DAA67] text-lg font-bold text-white"
                     >
                       {part.number}
                     </span>
@@ -246,36 +308,12 @@ export default function PlaybookLanding() {
                   </li>
                 ))}
               </ol>
-              <p className="mt-6 text-sm text-[#555555]">
-                Green and blue tiles follow the major and minor pattern you'll learn in Part 2.
-              </p>
             </div>
 
-            <div className="space-y-6 lg:pt-16">
-              <figure className="overflow-hidden rounded-xl bg-white p-3 shadow-md ring-1 ring-black/5">
-                <img
-                  src={detailProgressions}
-                  alt="Table of four chord progressions by number: 1-4-5, 1-5-6-4, 1-6-4-5 and 6-4-1-5, with the chords in C and G and the styles each one is heard in."
-                  width={1200}
-                  height={312}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-auto w-full"
-                />
-                <figcaption className="mt-2 text-xs text-[#555555]">From p.9: four progressions behind thousands of songs.</figcaption>
-              </figure>
-              <figure className="overflow-hidden rounded-xl bg-white p-3 shadow-md ring-1 ring-black/5">
-                <img
-                  src={detailChordUpgrade}
-                  alt="Five chord diagrams showing G, Cadd9, Em7, Dsus4 and D with the ring finger and pinky anchored on the same two strings for every chord."
-                  width={1200}
-                  height={425}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-auto w-full"
-                />
-                <figcaption className="mt-2 text-xs text-[#555555]">From p.17: the same progression with two fingers anchored.</figcaption>
-              </figure>
+            <div className="min-w-0 space-y-6 lg:pt-16">
+              {closeups.map((c) => (
+                <Closeup key={c.caption} page={c.page} caption={c.caption} onOpen={setLightboxPage} />
+              ))}
             </div>
           </div>
         </section>
@@ -353,17 +391,17 @@ export default function PlaybookLanding() {
                 straight through. Spend a week on a lesson, and move on when you can play it without looking at the page.
               </p>
             </div>
-            <figure className="mt-10 overflow-hidden rounded-xl bg-[#F9F8FC] p-3 shadow-md ring-1 ring-black/5 sm:p-4">
-              <img
-                src={detailPracticePlan}
-                alt="The 15-minute practice plan as four cards: 2 minutes warm up, 5 minutes new move, 5 minutes apply it, 3 minutes play."
-                width={1200}
-                height={308}
-                loading="lazy"
-                decoding="async"
-                className="h-auto w-full"
-              />
-              <figcaption className="mt-2 text-xs text-[#555555]">From p.37: the 15-minute plan you'll use with every lesson.</figcaption>
+            <figure className="mt-10">
+              <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+                {practicePlan.map((step) => (
+                  <li key={step.title} className="rounded-xl bg-[#F1F0F5] p-4 sm:p-5">
+                    <p className="text-2xl font-bold text-[#1DAA67] sm:text-3xl">{step.minutes}</p>
+                    <p className="mt-1 text-base font-bold sm:text-lg">{step.title}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#555555]">{step.body}</p>
+                  </li>
+                ))}
+              </ul>
+              <figcaption className="mt-3 text-xs text-[#555555]">From p.37: the 15-minute plan you'll use with every lesson.</figcaption>
             </figure>
           </div>
         </section>
