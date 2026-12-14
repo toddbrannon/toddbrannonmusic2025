@@ -4,11 +4,12 @@ import { Menu, X } from 'lucide-react';
 import brandLogo from '../assets/tbm_brand.png';
 
 const navLinks = [
-  { label: 'MUSIC', to: '/#featured-work' },
-  { label: 'GUITAR', to: '/#lessons' },
+  { label: 'FREE PLAYBOOK', to: '/' },
+  { label: 'MUSIC', to: '/music#featured-work' },
+  { label: 'GUITAR', to: '/music#lessons' },
   { label: 'LICENSING + PRODUCTION', to: '/licensing' },
-  { label: 'ABOUT', to: '/#about' },
-  { label: 'CONTACT', to: '/#contact' },
+  { label: 'ABOUT', to: '/music#about' },
+  { label: 'CONTACT', to: '/music#contact' },
 ];
 
 const MENU_ID = 'site-nav-menu';

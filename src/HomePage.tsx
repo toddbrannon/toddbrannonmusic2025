@@ -36,7 +36,7 @@ function HomePage() {
   const [showContactForm, setShowContactForm] = useState(false);
   const [showPrivacyPolicy, setShowPrivacyPolicy] = useState(false);
 
-  // The forms replace the page body, so a nav link like /#featured-work would
+  // The forms replace the page body, so a nav link like /music#featured-work would
   // otherwise change the hash with nothing to scroll to. Any navigation closes
   // whatever overlay is open and lets the sections render again.
   useEffect(() => {

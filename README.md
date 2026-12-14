@@ -186,11 +186,12 @@ Client-side routes are declared in [`src/App.tsx`](src/App.tsx):
 
 | Path | Page |
 |---|---|
-| `/` | Home — hero, about, featured work, services, contact |
+| `/` | Home — The Confident Guitarist Playbook landing page (placeholder for now). `/#lessons`, `/#about`, `/#contact` and `/#featured-work` forward to the same section on `/music` |
+| `/music` | The original home page — hero, lessons, about, featured work, services, contact |
 | `/free-resources` | Index of available free downloads |
 | `/free/:slug` | Lead magnet opt-in page, driven by `leadMagnets.json` |
 | `/privacy-policy` | Privacy policy |
-| `/summer-2026` | Retired — redirects to `/` |
+| `/summer-2026` | Retired — redirects to `/music#lessons` |
 | `/confidentmusician` | "The Confident Musician" student hub |
 | `/confidentmusician/lessons` | Deeper-dive lesson write-ups |
 | `/confidentmusician/pdfs` | Printable charts and reference sheets |

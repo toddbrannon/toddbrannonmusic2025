@@ -12,6 +12,7 @@ import HomePage from './HomePage';
 import PrivacyPolicy from './PrivacyPolicy';
 import Licensing from './pages/Licensing';
 import GuitarTogether from './pages/GuitarTogether';
+import PlaybookLanding from './pages/playbook/PlaybookLanding';
 
 // A client-side route change keeps the previous scroll offset, so following a
 // link from halfway down a page drops you halfway down the next one. Anchors
@@ -26,6 +27,17 @@ function ScrollToTopOnNavigate() {
   }, [pathname, hash, navigationType]);
 
   return null;
+}
+
+// The old home page lived at "/" with anchor sections; it now lives at /music.
+// Inbound links like /#lessons (social posts, emails) forward to the same
+// section on /music instead of landing on the Playbook page with a dead hash.
+const LEGACY_HOME_HASHES = new Set(['#lessons', '#about', '#contact', '#featured-work']);
+
+function RootRoute() {
+  const { hash } = useLocation();
+  if (LEGACY_HOME_HASHES.has(hash)) return <Navigate to={`/music${hash}`} replace />;
+  return <PlaybookLanding />;
 }
 
 function App() {
@@ -48,8 +60,10 @@ function App() {
       <Route path="/licensing" element={<Licensing />} />
       <Route path="/guitar-together" element={<GuitarTogether />} />
       {/* Retired: the Summer 2026 landing page. Redirect rather than render nothing. */}
-      <Route path="/summer-2026" element={<Navigate to="/" replace />} />
-      <Route path="/" element={<HomePage />} />
+      <Route path="/summer-2026" element={<Navigate to="/music#lessons" replace />} />
+      {/* The original home page: hero, lessons, about, featured work, services, contact. */}
+      <Route path="/music" element={<HomePage />} />
+      <Route path="/" element={<RootRoute />} />
       </Routes>
     </>
   );
