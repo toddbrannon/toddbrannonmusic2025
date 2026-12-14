@@ -369,6 +369,12 @@ const distPath = join(__dirname, 'dist');
 const SITE_ORIGIN = 'https://www.toddbrannonmusic.com';
 
 const ROUTE_META = {
+  '/': {
+    title: 'Free Guitar Guide: The Confident Guitarist Playbook | Todd Brannon Music',
+    description:
+      'The Confident Guitarist Playbook is 13 short lessons that show you the patterns behind the music, so you can do more with the chords you already know. None of it is hard. You just need a roadmap.',
+    image: `${SITE_ORIGIN}/og/playbook.jpg`,
+  },
   '/guitar-together': {
     title: "You've Always Wanted to Play Guitar | Guitar Together",
     description:
