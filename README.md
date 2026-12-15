@@ -186,7 +186,10 @@ Client-side routes are declared in [`src/App.tsx`](src/App.tsx):
 
 | Path | Page |
 |---|---|
-| `/` | Home — The Confident Guitarist Playbook landing page (placeholder for now). `/#lessons`, `/#about`, `/#contact` and `/#featured-work` forward to the same section on `/music` |
+| `/` | Link-in-bio hub (placeholder for now). `/#lessons`, `/#about`, `/#contact` and `/#featured-work` forward to the same section on `/music` |
+| `/playbook` | The Confident Guitarist Playbook landing page with the Kit signup form |
+| `/playbook/check-email` | After signup: check your inbox for the Kit confirmation email (noindex) |
+| `/playbook/download` | After confirming: download the Playbook PDF. Kit's confirmation link points here (noindex) |
 | `/music` | The original home page — hero, lessons, about, featured work, services, contact |
 | `/free-resources` | Index of available free downloads |
 | `/free/:slug` | Lead magnet opt-in page, driven by `leadMagnets.json` |

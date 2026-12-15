@@ -69,7 +69,7 @@ export default function CheckEmail() {
                     <span>
                       Wrong email?{' '}
                       <Link
-                        to="/#get-the-playbook"
+                        to="/playbook#get-the-playbook"
                         className="font-semibold text-[#2F7CEF] underline decoration-[#2F7CEF]/40 underline-offset-4 hover:decoration-[#2F7CEF]"
                       >
                         Go back and try again.

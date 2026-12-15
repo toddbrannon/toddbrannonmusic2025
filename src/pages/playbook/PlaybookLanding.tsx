@@ -195,7 +195,7 @@ const highPriority = { fetchpriority: 'high' } as Record<string, string>;
 
 export default function PlaybookLanding() {
   const [lightboxPage, setLightboxPage] = useState<LightboxPage | null>(null);
-  useScrollToHash(); // /#get-the-playbook from the check-email page lands on the hero form
+  useScrollToHash(); // /playbook#get-the-playbook from the check-email page lands on the hero form
 
   useEffect(() => {
     const previousTitle = document.title;

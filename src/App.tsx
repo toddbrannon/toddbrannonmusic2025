@@ -12,6 +12,7 @@ import HomePage from './HomePage';
 import PrivacyPolicy from './PrivacyPolicy';
 import Licensing from './pages/Licensing';
 import GuitarTogether from './pages/GuitarTogether';
+import HubPage from './pages/HubPage';
 import PlaybookLanding from './pages/playbook/PlaybookLanding';
 import CheckEmail from './pages/playbook/CheckEmail';
 import DownloadPage from './pages/playbook/DownloadPage';
@@ -33,13 +34,13 @@ function ScrollToTopOnNavigate() {
 
 // The old home page lived at "/" with anchor sections; it now lives at /music.
 // Inbound links like /#lessons (social posts, emails) forward to the same
-// section on /music instead of landing on the Playbook page with a dead hash.
+// section on /music instead of landing on the hub page with a dead hash.
 const LEGACY_HOME_HASHES = new Set(['#lessons', '#about', '#contact', '#featured-work']);
 
 function RootRoute() {
   const { hash } = useLocation();
   if (LEGACY_HOME_HASHES.has(hash)) return <Navigate to={`/music${hash}`} replace />;
-  return <PlaybookLanding />;
+  return <HubPage />;
 }
 
 function App() {
@@ -65,9 +66,12 @@ function App() {
       <Route path="/summer-2026" element={<Navigate to="/music#lessons" replace />} />
       {/* The original home page: hero, lessons, about, featured work, services, contact. */}
       <Route path="/music" element={<HomePage />} />
-      {/* Playbook funnel: "/" is the landing page; check-email follows the Kit signup. */}
+      {/* Playbook funnel: landing page, then check-email after the Kit signup,
+          then download after the Kit confirmation link. Kit points at the last two. */}
+      <Route path="/playbook" element={<PlaybookLanding />} />
       <Route path="/playbook/check-email" element={<CheckEmail />} />
       <Route path="/playbook/download" element={<DownloadPage />} />
+      {/* The link-in-bio hub (placeholder until it's built). */}
       <Route path="/" element={<RootRoute />} />
       </Routes>
     </>

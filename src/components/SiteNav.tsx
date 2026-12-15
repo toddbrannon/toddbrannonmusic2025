@@ -4,7 +4,7 @@ import { Menu, X } from 'lucide-react';
 import brandLogo from '../assets/tbm_brand.png';
 
 const navLinks = [
-  { label: 'FREE PLAYBOOK', to: '/' },
+  { label: 'FREE PLAYBOOK', to: '/playbook' },
   { label: 'MUSIC', to: '/music#featured-work' },
   { label: 'GUITAR', to: '/music#lessons' },
   { label: 'LICENSING + PRODUCTION', to: '/licensing' },
@@ -29,14 +29,17 @@ export default function SiteNav() {
   // The Playbook landing page's hero is #111111. At the top of that page the bar
   // takes the same color so there is no seam; once scrolled, and on every other
   // page, it is the usual translucent navy.
-  const seamless = atTop && pathname === '/';
+  const seamless = atTop && pathname === '/playbook';
   const barClass = seamless
     ? 'bg-[#111111] border-b border-transparent'
     : 'bg-[#0f172a]/80 backdrop-blur-md border-b border-white/10';
   const menuClass = seamless ? 'bg-[#111111]/95' : 'bg-[#0f172a]/95';
 
   // A link is "current" only when it points at a route, not an on-page anchor.
-  const isCurrent = (to: string) => !to.includes('#') && pathname === to;
+  // A route link also covers its sub-paths, so FREE PLAYBOOK stays lit on
+  // /playbook/check-email and /playbook/download.
+  const isCurrent = (to: string) =>
+    !to.includes('#') && (pathname === to || pathname.startsWith(`${to}/`));
 
   useEffect(() => {
     if (!open) return;

@@ -369,11 +369,17 @@ const distPath = join(__dirname, 'dist');
 const SITE_ORIGIN = 'https://www.toddbrannonmusic.com';
 
 const ROUTE_META = {
+  // Temporary neutral entry for the root until the link-in-bio hub is built.
   '/': {
+    title: 'Todd Brannon Music',
+    description: 'Guitar lessons, free guitar guides, music and production from Todd Brannon in Argyle and Lewisville, Texas.',
+  },
+  '/playbook': {
     title: 'Free Guitar Guide: The Confident Guitarist Playbook | Todd Brannon Music',
     description:
       'The Confident Guitarist Playbook is 13 short lessons that show you the patterns behind the music, so you can do more with the chords you already know. None of it is hard. You just need a roadmap.',
     image: `${SITE_ORIGIN}/og/playbook.jpg`,
+    canonical: `${SITE_ORIGIN}/playbook`,
   },
   '/playbook/check-email': {
     title: 'Check your inbox | Todd Brannon Music',
@@ -386,7 +392,7 @@ const ROUTE_META = {
     description: 'Thanks for confirming. Download The Confident Guitarist Playbook, a free 38-page PDF.',
     image: `${SITE_ORIGIN}/og/playbook.jpg`,
     noindex: true,
-    canonical: `${SITE_ORIGIN}/`, // a shared link should preview and point at the landing page
+    canonical: `${SITE_ORIGIN}/playbook`, // a shared link should preview and point at the landing page
   },
   '/guitar-together': {
     title: "You've Always Wanted to Play Guitar | Guitar Together",
@@ -406,13 +412,17 @@ function socialTags(path, meta) {
     ['meta', 'property', 'og:title', meta.title],
     ['meta', 'property', 'og:description', meta.description],
     ['meta', 'property', 'og:url', url],
-    ['meta', 'property', 'og:image', meta.image],
-    ['meta', 'property', 'og:image:width', '1200'],
-    ['meta', 'property', 'og:image:height', '630'],
-    ['meta', 'name', 'twitter:card', 'summary_large_image'],
+    ...(meta.image
+      ? [
+          ['meta', 'property', 'og:image', meta.image],
+          ['meta', 'property', 'og:image:width', '1200'],
+          ['meta', 'property', 'og:image:height', '630'],
+        ]
+      : []),
+    ['meta', 'name', 'twitter:card', meta.image ? 'summary_large_image' : 'summary'],
     ['meta', 'name', 'twitter:title', meta.title],
     ['meta', 'name', 'twitter:description', meta.description],
-    ['meta', 'name', 'twitter:image', meta.image],
+    ...(meta.image ? [['meta', 'name', 'twitter:image', meta.image]] : []),
   ]
     .map(([, attr, key, value]) => `    <meta ${attr}="${key}" content="${escapeHtml(value)}" />`)
     .join('\n');
