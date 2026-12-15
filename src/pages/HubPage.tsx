@@ -253,7 +253,14 @@ export default function HubPage() {
                         ))}
                       </ul>
                       {pills.length > 0 && (
-                        <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${artist.name} on streaming services`}>
+                        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+                        <p className="text-sm text-gray-400">
+                          {artist.release ? `Stream ${artist.release} on` : 'Stream on'}
+                        </p>
+                        <ul
+                          className="flex flex-wrap gap-2"
+                          aria-label={`${artist.name}${artist.release ? `, ${artist.release},` : ''} on streaming services`}
+                        >
                           {pills.map((p) => (
                             <li key={p.label}>
                               <a
@@ -269,6 +276,7 @@ export default function HubPage() {
                             </li>
                           ))}
                         </ul>
+                        </div>
                       )}
                     </section>
                   );
