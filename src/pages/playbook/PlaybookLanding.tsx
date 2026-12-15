@@ -4,6 +4,7 @@ import { Check } from 'lucide-react';
 import SiteFooter from '../../components/SiteFooter';
 import PlaybookSignupForm from '../../components/playbook/PlaybookSignupForm';
 import PageLightbox, { type LightboxPage } from '../../components/playbook/PageLightbox';
+import { useScrollToHash } from '../../hooks/useScrollToHash';
 
 import cover800 from '../../assets/playbook/page-01-800.jpg';
 import cover1600 from '../../assets/playbook/page-01-1600.jpg';
@@ -194,6 +195,7 @@ const highPriority = { fetchpriority: 'high' } as Record<string, string>;
 
 export default function PlaybookLanding() {
   const [lightboxPage, setLightboxPage] = useState<LightboxPage | null>(null);
+  useScrollToHash(); // /#get-the-playbook from the check-email page lands on the hero form
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -227,7 +229,7 @@ export default function PlaybookLanding() {
               The Confident Guitarist Playbook is 13 short lessons that show you the patterns behind the music, so you can do
               more with the chords you already know. None of it is hard. You just need a roadmap.
             </p>
-            <div className="relative mt-8">
+            <div id="get-the-playbook" className="relative mt-8 scroll-mt-24">
               <PlaybookSignupForm source="hero" variant="dark" />
             </div>
           </div>

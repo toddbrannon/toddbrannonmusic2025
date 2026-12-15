@@ -1,43 +1,67 @@
 import { useId, useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { trackEvent } from '../../analytics';
 
 type Status = 'idle' | 'submitting' | 'error';
 
 interface Props {
-  /** Where on the page this form sits, for analytics and for the Kit step. */
+  /** Where on the page this form sits, for analytics. */
   source: 'hero' | 'final-cta';
   /** 'dark' sits on the #111111 hero/CTA; 'light' sits on a white section. */
   variant?: 'dark' | 'light';
 }
 
+// Kit (ConvertKit) form 10336714. Double opt-in is on in Kit, so a 2xx here only
+// means "confirmation email sent"; Kit's confirmation link redirects to
+// /playbook/download. The field name matches Kit's own HTML embed, and the
+// Accept header asks for JSON instead of a redirect to Kit's hosted thank-you page.
+export const KIT_FORM_ID = '10336714';
+export const KIT_SUBSCRIBE_URL = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
+export const CHECK_EMAIL_PATH = '/playbook/check-email';
+
 const NOTE =
   "Free. I'll email you a link to confirm, then the download is yours. You'll also get my weekly guitar tip. Unsubscribe anytime.";
 
+const ERROR_MESSAGE =
+  "Something went wrong. Please try again, or email todd@toddbrannonmusic.com and I'll send it to you.";
+
 export default function PlaybookSignupForm({ source, variant = 'dark' }: Props) {
+  const navigate = useNavigate();
   const inputId = useId();
   const noteId = useId();
   const errorId = useId();
   const [email, setEmail] = useState('');
   const [website, setWebsite] = useState(''); // honeypot: humans never see or fill it
   const [status, setStatus] = useState<Status>('idle');
-  const [error, setError] = useState('');
 
   const dark = variant === 'dark';
+  const submitting = status === 'submitting';
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (website) return; // a bot filled the honeypot: drop it silently
-    setError('');
-    setStatus('submitting');
+    if (submitting) return; // the button is disabled, but guard against Enter-key repeats too
 
-    // TODO(kit): wire this up in the Kit step.
-    //   1. POST { email, source } to Kit's form subscription endpoint, either
-    //      directly from the browser or via an Express route (decision pending
-    //      on whether Kit's endpoint allows browser calls and what the CSP needs).
-    //   2. On success: navigate('/playbook/check-email').
-    //   3. On failure: setError(<message>) and setStatus('error').
-    // Until then the form only logs so the UI states can be reviewed.
-    console.info('[playbook-signup]', { email, source });
-    setStatus('idle');
+    // A bot filled the honeypot: skip Kit and behave exactly as if it worked.
+    // The email is passed in router state, never in the URL.
+    if (website) {
+      navigate(CHECK_EMAIL_PATH, { state: { email } });
+      return;
+    }
+
+    setStatus('submitting');
+    try {
+      const body = new URLSearchParams({ email_address: email });
+      const res = await fetch(KIT_SUBSCRIBE_URL, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body, // URLSearchParams sets Content-Type: application/x-www-form-urlencoded
+      });
+      if (!res.ok) throw new Error(`Kit responded ${res.status}`);
+      trackEvent('playbook_signup', { source });
+      navigate(CHECK_EMAIL_PATH, { state: { email } });
+    } catch {
+      setStatus('error'); // the typed email stays in the input
+    }
   }
 
   const inputClass = dark
@@ -56,7 +80,7 @@ export default function PlaybookSignupForm({ source, variant = 'dark' }: Props) 
       <div className="flex flex-col sm:flex-row gap-3">
         <input
           id={inputId}
-          name="email"
+          name="email_address"
           type="email"
           inputMode="email"
           autoComplete="email"
@@ -64,17 +88,18 @@ export default function PlaybookSignupForm({ source, variant = 'dark' }: Props) 
           placeholder="you@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          disabled={status === 'submitting'}
+          disabled={submitting}
           aria-describedby={status === 'error' ? `${noteId} ${errorId}` : noteId}
           aria-invalid={status === 'error' || undefined}
           className={`flex-1 min-w-0 rounded-lg px-4 py-3.5 text-base outline-none transition-colors ${inputClass}`}
         />
         <button
           type="submit"
-          disabled={status === 'submitting'}
+          disabled={submitting}
+          aria-disabled={submitting}
           className="shrink-0 rounded-lg bg-[#1DAA67] px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-[#178F57] disabled:cursor-wait disabled:opacity-70"
         >
-          {status === 'submitting' ? 'Sending…' : 'Send me the Playbook'}
+          {submitting ? 'Sending…' : 'Send me the Playbook'}
         </button>
       </div>
 
@@ -95,7 +120,7 @@ export default function PlaybookSignupForm({ source, variant = 'dark' }: Props) 
 
       {status === 'error' && (
         <p id={errorId} role="alert" className="mt-3 text-sm font-semibold text-[#E2A23D]">
-          {error || 'Something went wrong. Please try again.'}
+          {ERROR_MESSAGE}
         </p>
       )}
 

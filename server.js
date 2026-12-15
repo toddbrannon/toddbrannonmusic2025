@@ -375,6 +375,12 @@ const ROUTE_META = {
       'The Confident Guitarist Playbook is 13 short lessons that show you the patterns behind the music, so you can do more with the chords you already know. None of it is hard. You just need a roadmap.',
     image: `${SITE_ORIGIN}/og/playbook.jpg`,
   },
+  '/playbook/check-email': {
+    title: 'Check your inbox | Todd Brannon Music',
+    description: 'Confirm your email and The Confident Guitarist Playbook is yours.',
+    image: `${SITE_ORIGIN}/og/playbook.jpg`,
+    noindex: true, // a step in the signup flow, not a destination
+  },
   '/guitar-together': {
     title: "You've Always Wanted to Play Guitar | Guitar Together",
     description:
@@ -386,6 +392,7 @@ const ROUTE_META = {
 function socialTags(path, meta) {
   const url = `${SITE_ORIGIN}${path}`;
   const tags = [
+    ...(meta.noindex ? [['meta', 'name', 'robots', 'noindex']] : []),
     ['meta', 'name', 'description', meta.description],
     ['meta', 'property', 'og:type', 'website'],
     ['meta', 'property', 'og:site_name', 'Todd Brannon Music'],
