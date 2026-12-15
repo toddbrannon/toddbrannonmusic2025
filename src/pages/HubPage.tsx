@@ -243,12 +243,23 @@ export default function HubPage() {
                               onClick={hit(slug(`${artist.name} ${track.title}`))}
                               className={`flex items-center gap-3 px-4 py-3 transition-colors hover:bg-white/5 ${focusRing} rounded-xl`}
                             >
-                              <span
-                                aria-hidden="true"
-                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1DAA67] text-[#111111]"
-                              >
-                                <Play className="ml-0.5 h-4 w-4" fill="currentColor" />
-                              </span>
+                              {track.cover ? (
+                                <img
+                                  src={track.cover}
+                                  alt=""
+                                  width={48}
+                                  height={48}
+                                  loading="lazy"
+                                  className="h-12 w-12 shrink-0 rounded-md object-cover"
+                                />
+                              ) : (
+                                <span
+                                  aria-hidden="true"
+                                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1DAA67] text-[#111111]"
+                                >
+                                  <Play className="ml-0.5 h-4 w-4" fill="currentColor" />
+                                </span>
+                              )}
                               <span className="min-w-0 flex-1 truncate font-semibold">
                                 {track.title}
                                 <NewTab />

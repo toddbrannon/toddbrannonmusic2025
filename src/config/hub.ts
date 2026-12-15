@@ -3,6 +3,9 @@
 
 import coverInThisChaos from '../assets/hub/covers/in-this-chaos.jpg';
 import cover26 from '../assets/hub/covers/26.jpg';
+import coverEnjoyTheRide from '../assets/hub/covers/enjoy-the-ride.jpg';
+import coverWithoutYou from '../assets/hub/covers/without-you.jpg';
+import coverHiautmskiI from '../assets/hub/covers/hiautmski-i.jpg';
 
 /** Stripe Payment Link for the gift certificate. Empty = fall back to a mailto. */
 export const GIFT_CHECKOUT_URL = '';
@@ -22,6 +25,8 @@ export interface Track {
   title: string;
   year: number;
   url: string;
+  /** Cover thumbnail shown at the start of the row. Empty = the green play icon. */
+  cover?: string;
 }
 
 /** A release on the streaming services, shown as a card with its cover art. */
@@ -58,8 +63,8 @@ export const ARTISTS: Artist[] = [
       appleMusic: 'https://music.apple.com/us/album/in-this-chaos/1705257577',
     },
     tracks: [
-      { title: 'Enjoy the Ride', year: 2026, url: 'https://untitled.stream/library/track/HZnlUZuUedb1ozL0DYGgI' },
-      { title: 'Without You', year: 2026, url: 'https://untitled.stream/library/track/bVtBQjCyPbBqIj2fGVOo6' },
+      { title: 'Enjoy the Ride', year: 2026, url: 'https://untitled.stream/library/track/HZnlUZuUedb1ozL0DYGgI', cover: coverEnjoyTheRide },
+      { title: 'Without You', year: 2026, url: 'https://untitled.stream/library/track/bVtBQjCyPbBqIj2fGVOo6', cover: coverWithoutYou },
     ],
   },
   {
@@ -74,9 +79,9 @@ export const ARTISTS: Artist[] = [
       appleMusic: 'https://music.apple.com/us/album/26/1772098428',
     },
     tracks: [
-      { title: 'Early Light', year: 2026, url: 'https://untitled.stream/library/track/3Fd2i48bb9W5aklmv7Egw' },
-      { title: '16', year: 2024, url: 'https://untitled.stream/library/track/rEDq7J2SK8RAhWa1v31Ej' },
-      { title: 'Time Flies', year: 2024, url: 'https://untitled.stream/library/track/sLQSUpXowfPDaTNFgZzRC' },
+      { title: 'Early Light', year: 2026, url: 'https://untitled.stream/library/track/3Fd2i48bb9W5aklmv7Egw', cover: coverHiautmskiI },
+      { title: '16', year: 2024, url: 'https://untitled.stream/library/track/rEDq7J2SK8RAhWa1v31Ej', cover: coverHiautmskiI },
+      { title: 'Time Flies', year: 2024, url: 'https://untitled.stream/library/track/sLQSUpXowfPDaTNFgZzRC', cover: coverHiautmskiI },
     ],
   },
 ];
