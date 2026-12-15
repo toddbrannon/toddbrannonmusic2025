@@ -1,27 +1,305 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { ChevronRight, Play } from 'lucide-react';
+import SiteFooter from '../components/SiteFooter';
+import { trackEvent } from '../analytics';
+import {
+  ARTISTS,
+  CLASSES_URL,
+  FACEBOOK,
+  GIFT_CHECKOUT_URL,
+  GIFT_FALLBACK_MAILTO,
+  INSTAGRAM,
+  SHOW_CLASSES,
+  SHOW_GIFT,
+  YOUTUBE,
+} from '../config/hub';
+import portrait from '../assets/hub/todd-portrait-320.jpg';
+import cover800 from '../assets/playbook/page-01-800.jpg';
 
-// Placeholder for the link-in-bio hub that will replace Linktree. The real
-// page comes in a later step; this only holds the route.
+// The link-in-bio page Instagram points at. One centered column, mostly read
+// on phones. Same ground and accents as the Playbook pages.
+
+const PAGE_TITLE = 'Todd Brannon Music · Guitar Lessons, Music and a Free Playbook';
+
+const hit = (target: string) => () => trackEvent('hub_click', { target });
+
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const focusRing =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1DAA67]';
+const primaryButton = `mt-5 block w-full rounded-lg bg-[#1DAA67] px-5 py-3.5 text-center text-base font-bold text-[#111111] transition-colors hover:bg-[#30C479] ${focusRing}`;
+const pill = `inline-flex items-center rounded-full border border-white/20 px-3.5 py-1.5 text-sm font-semibold text-gray-200 transition-colors hover:border-[#1DAA67] hover:text-white ${focusRing}`;
+
+/** Visually hidden suffix so screen readers announce the new tab. */
+function NewTab() {
+  return <span className="sr-only"> (opens in a new tab)</span>;
+}
+
+function Card({ children, accent = false }: { children: ReactNode; accent?: boolean }) {
+  return (
+    <section
+      className={`rounded-2xl bg-[#1A1A1A] p-5 ring-1 sm:p-6 ${
+        accent ? 'ring-[#1DAA67]/60 shadow-[0_0_40px_-12px_rgba(29,170,103,0.45)]' : 'ring-white/10'
+      }`}
+    >
+      {children}
+    </section>
+  );
+}
+
+function Eyebrow({ children }: { children: ReactNode }) {
+  return <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#1DAA67]">{children}</p>;
+}
+
+/* Inline stroke icons, 24px grid. */
+const iconProps = {
+  width: 22,
+  height: 22,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.8,
+  strokeLinecap: 'round' as const,
+  strokeLinejoin: 'round' as const,
+  'aria-hidden': true,
+};
+const InstagramIcon = () => (
+  <svg {...iconProps}>
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+  </svg>
+);
+const FacebookIcon = () => (
+  <svg {...iconProps}>
+    <path d="M14 9h3V5h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V9z" />
+  </svg>
+);
+const YouTubeIcon = () => (
+  <svg {...iconProps}>
+    <path d="M2.5 12c0-2.4.2-4 .5-4.8.3-.9 1-1.5 1.9-1.7C6.5 5.2 9 5 12 5s5.5.2 7.1.5c.9.2 1.6.8 1.9 1.7.3.8.5 2.4.5 4.8s-.2 4-.5 4.8c-.3.9-1 1.5-1.9 1.7-1.6.3-4.1.5-7.1.5s-5.5-.2-7.1-.5c-.9-.2-1.6-.8-1.9-1.7-.3-.8-.5-2.4-.5-4.8z" />
+    <path d="M10 9.5v5l4.5-2.5L10 9.5z" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+const socials = [
+  { label: 'Instagram', href: INSTAGRAM, Icon: InstagramIcon, target: 'instagram' },
+  { label: 'Facebook', href: FACEBOOK, Icon: FacebookIcon, target: 'facebook' },
+  { label: 'YouTube', href: YOUTUBE, Icon: YouTubeIcon, target: 'youtube' },
+].filter((s) => s.href);
+
+const more = [
+  { label: 'Private guitar lessons', to: '/music#lessons', target: 'lessons' },
+  { label: 'Licensing & production', to: '/licensing', target: 'licensing' },
+  { label: 'About Todd', to: '/music#about', target: 'about' },
+];
+
 export default function HubPage() {
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Todd Brannon Music';
+    document.title = PAGE_TITLE;
     return () => {
       document.title = previousTitle;
     };
   }, []);
 
+  const giftHref = GIFT_CHECKOUT_URL || GIFT_FALLBACK_MAILTO;
+  const giftExternal = Boolean(GIFT_CHECKOUT_URL);
+
   return (
-    <main id="main-content" className="min-h-screen bg-[#111111] px-6 pt-32 text-white">
-      <div className="mx-auto max-w-xl">
-        <h1 className="text-4xl font-bold tracking-tight">Todd Brannon Music</h1>
-        <p className="mt-6">
-          <Link to="/playbook" className="font-semibold text-[#1DAA67] underline underline-offset-4 hover:text-white">
-            Get the free Confident Guitarist Playbook
-          </Link>
-        </p>
-      </div>
-    </main>
+    <div className="flex min-h-screen flex-col bg-[#111111] text-white">
+      <main id="main-content" className="flex-1 pt-16">
+        <div className="mx-auto w-full max-w-[560px] px-5 pb-16 pt-10 sm:pt-14">
+          {/* ───── Header ───── */}
+          <header className="text-center">
+            <img
+              src={portrait}
+              alt="Todd Brannon in his studio, holding a Telecaster."
+              width={320}
+              height={320}
+              loading="eager"
+              decoding="async"
+              className="mx-auto h-28 w-28 rounded-full object-cover ring-2 ring-[#1DAA67]/70 ring-offset-4 ring-offset-[#111111]"
+            />
+            <h1 className="mt-5 text-3xl font-bold tracking-tight">Todd Brannon</h1>
+            <p className="mt-2 text-base text-gray-300">Guitarist, songwriter and teacher · Argyle &amp; Lewisville, TX</p>
+            <ul className="mt-4 flex items-center justify-center gap-2" aria-label="Social links">
+              {socials.map(({ label, href, Icon, target }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`${label} (opens in a new tab)`}
+                    onClick={hit(target)}
+                    className={`flex h-11 w-11 items-center justify-center rounded-full bg-white/5 text-gray-200 transition-colors hover:bg-white/10 hover:text-white ${focusRing}`}
+                  >
+                    <Icon />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </header>
+
+          <div className="mt-10 space-y-5">
+            {/* ───── Gift ───── */}
+            {SHOW_GIFT && (
+              <Card accent>
+                <Eyebrow>Christmas gift</Eyebrow>
+                <h2 className="mt-2 text-2xl font-bold tracking-tight">Give 8 guitar lessons</h2>
+                <p className="mt-3 leading-relaxed text-gray-300">
+                  Eight 30-minute private lessons with me, at Legacy Music Studio in Lewisville or New Song School of
+                  the Arts in Argyle. I&rsquo;ll email you a printable gift certificate within 24 hours.
+                </p>
+                <p className="mt-4 text-3xl font-bold tracking-tight">$320</p>
+                <a
+                  href={giftHref}
+                  {...(giftExternal ? { target: '_blank', rel: 'noopener' } : {})}
+                  onClick={hit('gift')}
+                  data-gift-mode={giftExternal ? 'checkout' : 'mailto'}
+                  className={primaryButton}
+                >
+                  Buy a gift certificate
+                  {giftExternal && <NewTab />}
+                </a>
+              </Card>
+            )}
+
+            {/* ───── Playbook ───── */}
+            <Card>
+              <div className="flex gap-4">
+                <img
+                  src={cover800}
+                  alt="Cover of The Confident Guitarist Playbook."
+                  width={800}
+                  height={1035}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-[104px] w-20 shrink-0 rounded-sm object-cover shadow-lg ring-1 ring-white/15"
+                />
+                <div className="min-w-0">
+                  <Eyebrow>Free guide</Eyebrow>
+                  <h2 className="mt-2 text-xl font-bold leading-tight tracking-tight">The Confident Guitarist Playbook</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-gray-300">
+                    13 short lessons that show you the patterns behind the music. 38-page PDF.
+                  </p>
+                </div>
+              </div>
+              <Link to="/playbook" onClick={hit('playbook')} className={primaryButton}>
+                Get the free Playbook
+              </Link>
+            </Card>
+
+            {/* ───── Classes ───── */}
+            {SHOW_CLASSES && (
+              <Card>
+                <Eyebrow>Starts in January</Eyebrow>
+                <h2 className="mt-2 text-xl font-bold leading-tight tracking-tight">Guitar Together: 8-week group classes</h2>
+                <p className="mt-3 leading-relaxed text-gray-300">
+                  Learn with a small group at Legacy Music Studio in Lewisville or New Song School of the Arts in
+                  Argyle.
+                </p>
+                <Link to={CLASSES_URL} onClick={hit('classes')} className={primaryButton}>
+                  See classes
+                </Link>
+              </Card>
+            )}
+
+            {/* ───── Listen ───── */}
+            <section aria-labelledby="listen-heading" className="pt-4">
+              <h2 id="listen-heading" className="text-2xl font-bold tracking-tight">
+                Listen
+              </h2>
+              <div className="mt-4 space-y-6">
+                {ARTISTS.map((artist) => {
+                  const pills = [
+                    { label: 'Spotify', href: artist.spotify },
+                    { label: 'Apple Music', href: artist.appleMusic },
+                  ].filter((p) => p.href);
+                  return (
+                    <section key={artist.name} aria-labelledby={`artist-${slug(artist.name)}`}>
+                      <h3 id={`artist-${slug(artist.name)}`} className="text-lg font-bold">
+                        {artist.name}
+                      </h3>
+                      <p className="text-sm text-gray-400">{artist.blurb}</p>
+                      <ul className="mt-3 divide-y divide-white/10 rounded-xl bg-[#1A1A1A] ring-1 ring-white/10">
+                        {artist.tracks.map((track) => (
+                          <li key={track.url}>
+                            <a
+                              href={track.url}
+                              target="_blank"
+                              rel="noopener"
+                              onClick={hit(slug(`${artist.name} ${track.title}`))}
+                              className={`flex items-center gap-3 px-4 py-3 transition-colors hover:bg-white/5 ${focusRing} rounded-xl`}
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1DAA67] text-[#111111]"
+                              >
+                                <Play className="ml-0.5 h-4 w-4" fill="currentColor" />
+                              </span>
+                              <span className="min-w-0 flex-1 truncate font-semibold">
+                                {track.title}
+                                <NewTab />
+                              </span>
+                              <span className="shrink-0 text-sm tabular-nums text-gray-400">{track.year}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                      {pills.length > 0 && (
+                        <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${artist.name} on streaming services`}>
+                          {pills.map((p) => (
+                            <li key={p.label}>
+                              <a
+                                href={p.href}
+                                target="_blank"
+                                rel="noopener"
+                                onClick={hit(slug(`${artist.name} ${p.label}`))}
+                                className={pill}
+                              >
+                                {p.label}
+                                <NewTab />
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </section>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* ───── More ───── */}
+            <section aria-labelledby="more-heading" className="pt-4">
+              <h2 id="more-heading" className="text-2xl font-bold tracking-tight">
+                More
+              </h2>
+              <ul className="mt-4 divide-y divide-white/10 rounded-xl bg-[#1A1A1A] ring-1 ring-white/10">
+                {more.map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      onClick={hit(item.target)}
+                      className={`flex items-center justify-between gap-3 px-4 py-3.5 font-semibold transition-colors hover:bg-white/5 ${focusRing} rounded-xl`}
+                    >
+                      {item.label}
+                      <ChevronRight className="h-5 w-5 shrink-0 text-gray-400" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </div>
+      </main>
+      <SiteFooter />
+    </div>
   );
 }

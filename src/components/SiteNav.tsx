@@ -26,10 +26,10 @@ export default function SiteNav() {
     return () => window.removeEventListener('scroll', update);
   }, []);
 
-  // The Playbook landing page's hero is #111111. At the top of that page the bar
-  // takes the same color so there is no seam; once scrolled, and on every other
-  // page, it is the usual translucent navy.
-  const seamless = atTop && pathname === '/playbook';
+  // The hub and the Playbook landing page sit on #111111. At the top of those
+  // pages the bar takes the same color so there is no seam; once scrolled, and
+  // on every other page, it is the usual translucent navy.
+  const seamless = atTop && (pathname === '/' || pathname === '/playbook');
   const barClass = seamless
     ? 'bg-[#111111] border-b border-transparent'
     : 'bg-[#0f172a]/80 backdrop-blur-md border-b border-white/10';

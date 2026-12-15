@@ -369,10 +369,12 @@ const distPath = join(__dirname, 'dist');
 const SITE_ORIGIN = 'https://www.toddbrannonmusic.com';
 
 const ROUTE_META = {
-  // Temporary neutral entry for the root until the link-in-bio hub is built.
+  // The link-in-bio hub.
   '/': {
-    title: 'Todd Brannon Music',
-    description: 'Guitar lessons, free guitar guides, music and production from Todd Brannon in Argyle and Lewisville, Texas.',
+    title: 'Todd Brannon Music · Guitar Lessons, Music and a Free Playbook',
+    description:
+      'Guitar lessons in Argyle and Lewisville, TX, music from The Shake and HIAUTMSKI, and a free 38-page guitar playbook.',
+    image: `${SITE_ORIGIN}/og/hub.jpg`,
   },
   '/playbook': {
     title: 'Free Guitar Guide: The Confident Guitarist Playbook | Todd Brannon Music',
