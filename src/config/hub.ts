@@ -1,6 +1,9 @@
 // Everything editable on the link-in-bio hub at "/". Change URLs and switches
 // here; the page (src/pages/HubPage.tsx) reads them and hides what's empty.
 
+import coverInThisChaos from '../assets/hub/covers/in-this-chaos.jpg';
+import cover26 from '../assets/hub/covers/26.jpg';
+
 /** Stripe Payment Link for the gift certificate. Empty = fall back to a mailto. */
 export const GIFT_CHECKOUT_URL = '';
 export const GIFT_FALLBACK_MAILTO =
@@ -50,7 +53,7 @@ export const ARTISTS: Artist[] = [
       kind: 'Album',
       title: 'In This Chaos',
       year: 1999,
-      cover: '',
+      cover: coverInThisChaos,
       spotify: 'https://open.spotify.com/album/6nV9Sjp2BMS9w68olk4JHf',
       appleMusic: 'https://music.apple.com/us/album/in-this-chaos/1705257577',
     },
@@ -66,7 +69,7 @@ export const ARTISTS: Artist[] = [
       kind: 'Single',
       title: '26',
       year: 2024,
-      cover: '',
+      cover: cover26,
       spotify: 'https://open.spotify.com/album/2YRgwdRgjZi3Rx9VVfKEcK',
       appleMusic: 'https://music.apple.com/us/album/26/1772098428',
     },
