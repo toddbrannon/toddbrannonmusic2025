@@ -14,6 +14,7 @@ import Licensing from './pages/Licensing';
 import GuitarTogether from './pages/GuitarTogether';
 import PlaybookLanding from './pages/playbook/PlaybookLanding';
 import CheckEmail from './pages/playbook/CheckEmail';
+import DownloadPage from './pages/playbook/DownloadPage';
 
 // A client-side route change keeps the previous scroll offset, so following a
 // link from halfway down a page drops you halfway down the next one. Anchors
@@ -66,6 +67,7 @@ function App() {
       <Route path="/music" element={<HomePage />} />
       {/* Playbook funnel: "/" is the landing page; check-email follows the Kit signup. */}
       <Route path="/playbook/check-email" element={<CheckEmail />} />
+      <Route path="/playbook/download" element={<DownloadPage />} />
       <Route path="/" element={<RootRoute />} />
       </Routes>
     </>

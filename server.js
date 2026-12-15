@@ -381,6 +381,13 @@ const ROUTE_META = {
     image: `${SITE_ORIGIN}/og/playbook.jpg`,
     noindex: true, // a step in the signup flow, not a destination
   },
+  '/playbook/download': {
+    title: 'Your Playbook is ready | Todd Brannon Music',
+    description: 'Thanks for confirming. Download The Confident Guitarist Playbook, a free 38-page PDF.',
+    image: `${SITE_ORIGIN}/og/playbook.jpg`,
+    noindex: true,
+    canonical: `${SITE_ORIGIN}/`, // a shared link should preview and point at the landing page
+  },
   '/guitar-together': {
     title: "You've Always Wanted to Play Guitar | Guitar Together",
     description:
@@ -390,7 +397,7 @@ const ROUTE_META = {
 };
 
 function socialTags(path, meta) {
-  const url = `${SITE_ORIGIN}${path}`;
+  const url = meta.canonical || `${SITE_ORIGIN}${path}`;
   const tags = [
     ...(meta.noindex ? [['meta', 'name', 'robots', 'noindex']] : []),
     ['meta', 'name', 'description', meta.description],
@@ -428,6 +435,23 @@ if (fs.existsSync(distPath)) {
       console.error('Social metadata injection failed:', err);
       return next();
     }
+  });
+
+  // The Playbook PDF under /playbook/*.pdf: keep search engines off the file
+  // itself (the landing page is the indexable thing) and let a re-exported PDF
+  // reach people within an hour. express.static leaves Content-Type and
+  // Cache-Control alone when they're already set, so these win.
+  app.use((req, res, next) => {
+    if (req.method === 'GET' || req.method === 'HEAD') {
+      if (/^\/playbook\/[^/]+\.pdf$/i.test(req.path)) {
+        res.set({
+          'X-Robots-Tag': 'noindex',
+          'Content-Type': 'application/pdf',
+          'Cache-Control': 'public, max-age=3600',
+        });
+      }
+    }
+    next();
   });
 
   app.use(express.static(distPath));
