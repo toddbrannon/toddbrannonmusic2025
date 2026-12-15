@@ -34,7 +34,7 @@ export interface Artist {
 export const ARTISTS: Artist[] = [
   {
     name: 'The Shake',
-    blurb: 'My band with my cousin',
+    blurb: 'The band I started with my cousin and two friends back in 1996',
     spotify: '',
     appleMusic: '',
     tracks: [
@@ -44,7 +44,7 @@ export const ARTISTS: Artist[] = [
   },
   {
     name: 'HIAUTMSKI',
-    blurb: 'My instrumental music',
+    blurb: 'My instrumental music alter ego',
     spotify: '',
     appleMusic: '',
     tracks: [
