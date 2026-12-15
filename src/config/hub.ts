@@ -21,25 +21,39 @@ export interface Track {
   url: string;
 }
 
+/** A release on the streaming services, shown as a card with its cover art. */
+export interface Release {
+  kind: 'Album' | 'Single' | 'EP';
+  title: string;
+  year: number;
+  /** Imported cover image. Empty = a placeholder disc icon. */
+  cover: string;
+  /** Each button shows only when its URL is set. */
+  spotify: string;
+  appleMusic: string;
+}
+
 export interface Artist {
   name: string;
   /** One line under the name. */
   blurb: string;
-  /** Release the Spotify / Apple Music pills point to, e.g. 'the album "In This Chaos" (1999)'. */
-  release: string;
-  /** Spotify / Apple Music pills show only when set. */
-  spotify: string;
-  appleMusic: string;
   tracks: Track[];
+  /** Optional streaming release card under the tracks. */
+  release?: Release;
 }
 
 export const ARTISTS: Artist[] = [
   {
     name: 'The Shake',
     blurb: 'The band I started with my cousin and two friends back in 1996',
-    release: 'the album "In This Chaos" (1999)',
-    spotify: 'https://open.spotify.com/album/6nV9Sjp2BMS9w68olk4JHf',
-    appleMusic: 'https://music.apple.com/us/album/in-this-chaos/1705257577',
+    release: {
+      kind: 'Album',
+      title: 'In This Chaos',
+      year: 1999,
+      cover: '',
+      spotify: 'https://open.spotify.com/album/6nV9Sjp2BMS9w68olk4JHf',
+      appleMusic: 'https://music.apple.com/us/album/in-this-chaos/1705257577',
+    },
     tracks: [
       { title: 'Enjoy the Ride', year: 2026, url: 'https://untitled.stream/library/track/HZnlUZuUedb1ozL0DYGgI' },
       { title: 'Without You', year: 2026, url: 'https://untitled.stream/library/track/bVtBQjCyPbBqIj2fGVOo6' },
@@ -48,9 +62,14 @@ export const ARTISTS: Artist[] = [
   {
     name: 'HIAUTMSKI',
     blurb: 'My instrumental music alter ego',
-    release: 'the single "26" (2024)',
-    spotify: 'https://open.spotify.com/album/2YRgwdRgjZi3Rx9VVfKEcK',
-    appleMusic: 'https://music.apple.com/us/album/26/1772098428',
+    release: {
+      kind: 'Single',
+      title: '26',
+      year: 2024,
+      cover: '',
+      spotify: 'https://open.spotify.com/album/2YRgwdRgjZi3Rx9VVfKEcK',
+      appleMusic: 'https://music.apple.com/us/album/26/1772098428',
+    },
     tracks: [
       { title: 'Early Light', year: 2026, url: 'https://untitled.stream/library/track/3Fd2i48bb9W5aklmv7Egw' },
       { title: '16', year: 2024, url: 'https://untitled.stream/library/track/rEDq7J2SK8RAhWa1v31Ej' },

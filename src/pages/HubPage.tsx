@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Play } from 'lucide-react';
+import { ChevronRight, Disc3, Gift, Play } from 'lucide-react';
 import SiteFooter from '../components/SiteFooter';
 import { trackEvent } from '../analytics';
 import {
@@ -150,7 +150,10 @@ export default function HubPage() {
             {/* ───── Gift ───── */}
             {SHOW_GIFT && (
               <Card accent>
-                <Eyebrow>Christmas gift</Eyebrow>
+                <div className="flex items-center gap-2.5">
+                  <Gift className="h-6 w-6 text-[#1DAA67]" strokeWidth={2} aria-hidden="true" />
+                  <Eyebrow>Christmas gift</Eyebrow>
+                </div>
                 <h2 className="mt-2 text-2xl font-bold tracking-tight">Give 8 guitar lessons</h2>
                 <p className="mt-3 leading-relaxed text-gray-300">
                   Eight 30-minute private lessons with me, at Legacy Music Studio in Lewisville or New Song School of
@@ -217,10 +220,13 @@ export default function HubPage() {
               </h2>
               <div className="mt-4 space-y-6">
                 {ARTISTS.map((artist) => {
-                  const pills = [
-                    { label: 'Spotify', href: artist.spotify },
-                    { label: 'Apple Music', href: artist.appleMusic },
-                  ].filter((p) => p.href);
+                  const release = artist.release;
+                  const pills = release
+                    ? [
+                        { label: 'Spotify', href: release.spotify },
+                        { label: 'Apple Music', href: release.appleMusic },
+                      ].filter((p) => p.href)
+                    : [];
                   return (
                     <section key={artist.name} aria-labelledby={`artist-${slug(artist.name)}`}>
                       <h3 id={`artist-${slug(artist.name)}`} className="text-lg font-bold">
@@ -252,30 +258,50 @@ export default function HubPage() {
                           </li>
                         ))}
                       </ul>
-                      {pills.length > 0 && (
-                        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-                        <p className="text-sm text-gray-400">
-                          {artist.release ? `Stream ${artist.release} on` : 'Stream on'}
-                        </p>
-                        <ul
-                          className="flex flex-wrap gap-2"
-                          aria-label={`${artist.name}${artist.release ? `, ${artist.release},` : ''} on streaming services`}
-                        >
-                          {pills.map((p) => (
-                            <li key={p.label}>
-                              <a
-                                href={p.href}
-                                target="_blank"
-                                rel="noopener"
-                                onClick={hit(slug(`${artist.name} ${p.label}`))}
-                                className={pill}
-                              >
-                                {p.label}
-                                <NewTab />
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
+                      {release && pills.length > 0 && (
+                        <div className="mt-3 flex items-center gap-4 rounded-xl bg-[#1A1A1A] p-3 ring-1 ring-white/10">
+                          {release.cover ? (
+                            <img
+                              src={release.cover}
+                              alt={`Cover art for ${release.title}`}
+                              width={88}
+                              height={88}
+                              loading="lazy"
+                              className="h-[88px] w-[88px] shrink-0 rounded-lg object-cover"
+                            />
+                          ) : (
+                            <span
+                              aria-hidden="true"
+                              className="flex h-[88px] w-[88px] shrink-0 items-center justify-center rounded-lg bg-white/5 text-gray-400"
+                            >
+                              <Disc3 className="h-9 w-9" />
+                            </span>
+                          )}
+                          <div className="min-w-0 flex-1">
+                            <p className="text-xs font-bold uppercase tracking-[0.18em] text-gray-400">
+                              {release.kind} · {release.year}
+                            </p>
+                            <p className="truncate text-lg font-bold">{release.title}</p>
+                            <ul
+                              className="mt-2 flex flex-wrap gap-2"
+                              aria-label={`${artist.name}, ${release.title}, on streaming services`}
+                            >
+                              {pills.map((p) => (
+                                <li key={p.label}>
+                                  <a
+                                    href={p.href}
+                                    target="_blank"
+                                    rel="noopener"
+                                    onClick={hit(slug(`${artist.name} ${p.label}`))}
+                                    className={pill}
+                                  >
+                                    {p.label}
+                                    <NewTab />
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
                         </div>
                       )}
                     </section>
