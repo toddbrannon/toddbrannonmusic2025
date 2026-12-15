@@ -9,6 +9,7 @@ import {
   FACEBOOK,
   GIFT_CHECKOUT_URL,
   GIFT_FALLBACK_MAILTO,
+  GIFT_NEW_SONG_MAILTO,
   INSTAGRAM,
   SHOW_CLASSES,
   SHOW_GIFT,
@@ -159,9 +160,6 @@ export default function HubPage() {
                   Eight 30-minute private lessons with me at Legacy Music Studio in Lewisville, on Mondays or
                   Tuesdays. I&rsquo;ll email you a printable gift certificate within 24 hours.
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-gray-400">
-                  Lessons at New Song School of the Arts in Argyle are booked through New Song directly.
-                </p>
                 <p className="mt-4 text-3xl font-bold tracking-tight">$320</p>
                 <a
                   href={giftHref}
@@ -173,6 +171,16 @@ export default function HubPage() {
                   Buy a gift certificate
                   {giftExternal && <NewTab />}
                 </a>
+                <p className="mt-4 text-center text-sm leading-relaxed text-gray-400">
+                  Prefer Argyle? I can set up a lesson gift at New Song School of the Arts.{' '}
+                  <a
+                    href={GIFT_NEW_SONG_MAILTO}
+                    onClick={hit('gift-new-song')}
+                    className={`font-semibold text-gray-200 underline underline-offset-4 hover:text-white ${focusRing}`}
+                  >
+                    Email me
+                  </a>
+                </p>
               </Card>
             )}
 

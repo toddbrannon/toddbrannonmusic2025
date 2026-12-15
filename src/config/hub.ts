@@ -11,6 +11,9 @@ import coverHiautmskiI from '../assets/hub/covers/hiautmski-i.jpg';
 export const GIFT_CHECKOUT_URL = '';
 export const GIFT_FALLBACK_MAILTO =
   'mailto:todd@toddbrannonmusic.com?subject=Guitar%20lesson%20gift%20certificate';
+/** Argyle gifts go through Todd, who hands the buyer off to New Song to close. */
+export const GIFT_NEW_SONG_MAILTO =
+  'mailto:todd@toddbrannonmusic.com?subject=Gift%20lessons%20at%20New%20Song%20(Argyle)&body=Hi%20Todd%2C%20I%27d%20like%20to%20give%20guitar%20lessons%20at%20New%20Song%20School%20of%20the%20Arts%20in%20Argyle.%20My%20phone%20number%20is%3A%20';
 
 export const SHOW_GIFT = true;
 export const SHOW_CLASSES = false;
