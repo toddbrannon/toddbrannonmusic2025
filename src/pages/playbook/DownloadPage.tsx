@@ -77,10 +77,13 @@ export default function DownloadPage() {
                   href={PDF_URL}
                   download={PDF_FILENAME}
                   onClick={() => trackEvent('playbook_download', { method: 'download' })}
-                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#1DAA67] px-6 py-4 text-base font-bold text-white transition-colors hover:bg-[#178F57] sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#1DAA67] px-6 py-3.5 text-white transition-colors hover:bg-[#178F57] sm:w-auto"
                 >
-                  <Download className="h-5 w-5" aria-hidden="true" />
-                  Download the Playbook (PDF, 8 MB)
+                  <Download className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <span className="flex flex-col items-start leading-tight">
+                    <span className="text-base font-bold">Download the Playbook</span>
+                    <span className="text-xs font-semibold text-white/80">PDF · 8 MB</span>
+                  </span>
                 </a>
                 <p className="mt-3 text-sm text-[#555555]">
                   On your phone?{' '}
