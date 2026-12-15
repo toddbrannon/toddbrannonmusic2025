@@ -156,8 +156,11 @@ export default function HubPage() {
                 </div>
                 <h2 className="mt-2 text-2xl font-bold tracking-tight">Give 8 guitar lessons</h2>
                 <p className="mt-3 leading-relaxed text-gray-300">
-                  Eight 30-minute private lessons with me, at Legacy Music Studio in Lewisville or New Song School of
-                  the Arts in Argyle. I&rsquo;ll email you a printable gift certificate within 24 hours.
+                  Eight 30-minute private lessons with me at Legacy Music Studio in Lewisville, on Mondays or
+                  Tuesdays. I&rsquo;ll email you a printable gift certificate within 24 hours.
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-gray-400">
+                  Lessons at New Song School of the Arts in Argyle are booked through New Song directly.
                 </p>
                 <p className="mt-4 text-3xl font-bold tracking-tight">$320</p>
                 <a
