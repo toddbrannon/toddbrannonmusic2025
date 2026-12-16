@@ -8,7 +8,7 @@ import coverWithoutYou from '../assets/hub/covers/without-you.jpg';
 import coverHiautmskiI from '../assets/hub/covers/hiautmski-i.jpg';
 
 /** Stripe Payment Link for the gift certificate. Empty = fall back to a mailto. */
-export const GIFT_CHECKOUT_URL = '';
+export const GIFT_CHECKOUT_URL = 'https://buy.stripe.com/6oUeVedWacG72o6fCz6kg04';
 export const GIFT_FALLBACK_MAILTO =
   'mailto:todd@toddbrannonmusic.com?subject=Guitar%20lesson%20gift%20certificate';
 /** Argyle gifts go through Todd, who hands the buyer off to New Song to close. */
