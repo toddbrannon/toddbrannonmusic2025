@@ -160,9 +160,9 @@ export default function HubPage() {
                 </div>
                 <h2 className="mt-2 text-2xl font-bold tracking-tight">Give 8 guitar lessons</h2>
                 <p className="mt-3 leading-relaxed text-gray-300">
-                  Eight 30-minute private lessons with me at Legacy Music Studio in Lewisville, an easy drive from
-                  Frisco, The Colony, Carrollton and Plano. Mondays and Tuesdays, mornings through evenings,
-                  including daytime spots for adults.
+                  Eight 30-minute private lessons with me, or four 1-hour lessons for adult students, at Legacy
+                  Music Studio in Lewisville, an easy drive from Frisco, The Colony, Carrollton and Plano. Mondays
+                  and Tuesdays, mornings through evenings, including daytime spots for adults.
                 </p>
                 <p className="mt-4 text-3xl font-bold tracking-tight">$320</p>
                 <a
@@ -203,9 +203,9 @@ export default function HubPage() {
                 </div>
                 <h2 className="mt-2 text-2xl font-bold tracking-tight">Weekly lessons in Lewisville</h2>
                 <p className="mt-3 leading-relaxed text-gray-300">
-                  30-minute private lessons at Legacy Music Studio on Mondays and Tuesdays, mornings through
-                  evenings. Daytime spots are open for adults. An easy drive from Frisco, The Colony, Carrollton and
-                  Plano.
+                  Private lessons at Legacy Music Studio on Mondays and Tuesdays, mornings through evenings: 30
+                  minutes for younger students, 45 minutes or an hour for adults. Daytime spots are open for adults.
+                  An easy drive from Frisco, The Colony, Carrollton and Plano.
                 </p>
                 <p className="mt-3 text-sm font-semibold text-gray-200">Spots are limited.</p>
                 <a href={LESSONS_LEGACY_MAILTO} onClick={hit('january-legacy')} className={secondaryButton}>
