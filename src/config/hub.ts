@@ -16,6 +16,10 @@ export const GIFT_NEW_SONG_MAILTO =
   'mailto:todd@toddbrannonmusic.com?subject=Gift%20lessons%20at%20New%20Song%20(Argyle)&body=Hi%20Todd%2C%20I%27d%20like%20to%20give%20guitar%20lessons%20at%20New%20Song%20School%20of%20the%20Arts%20in%20Argyle.%20My%20phone%20number%20is%3A%20';
 
 export const SHOW_GIFT = true;
+/** "Now booking January" card for regular weekly lessons at Legacy. */
+export const SHOW_JANUARY = true;
+export const LESSONS_LEGACY_MAILTO =
+  'mailto:todd@toddbrannonmusic.com?subject=Lessons%20at%20Legacy%20(Lewisville)&body=Hi%20Todd%2C%20I%27m%20interested%20in%20weekly%20guitar%20lessons%20at%20Legacy%20in%20Lewisville.%0A%0ABest%20days%2Ftimes%20for%20me%3A%20%0AMy%20phone%20number%3A%20';
 export const SHOW_CLASSES = false;
 export const CLASSES_URL = '/guitar-together';
 

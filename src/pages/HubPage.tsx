@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Disc3, Gift, Play } from 'lucide-react';
+import { CalendarDays, ChevronRight, Disc3, Gift, Play } from 'lucide-react';
 import SiteFooter from '../components/SiteFooter';
 import { trackEvent } from '../analytics';
 import {
@@ -11,8 +11,10 @@ import {
   GIFT_FALLBACK_MAILTO,
   GIFT_NEW_SONG_MAILTO,
   INSTAGRAM,
+  LESSONS_LEGACY_MAILTO,
   SHOW_CLASSES,
   SHOW_GIFT,
+  SHOW_JANUARY,
   YOUTUBE,
 } from '../config/hub';
 import portrait from '../assets/hub/todd-portrait-320.jpg';
@@ -34,6 +36,7 @@ const slug = (s: string) =>
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1DAA67]';
 const primaryButton = `mt-5 block w-full rounded-lg bg-[#1DAA67] px-5 py-3.5 text-center text-base font-bold text-[#111111] transition-colors hover:bg-[#30C479] ${focusRing}`;
+const secondaryButton = `mt-5 block w-full rounded-lg px-5 py-3.5 text-center text-base font-bold text-white ring-1 ring-white/30 transition-colors hover:bg-white/5 hover:ring-[#1DAA67] ${focusRing}`;
 const pill = `inline-flex items-center rounded-full border border-white/20 px-3.5 py-1.5 text-sm font-semibold text-gray-200 transition-colors hover:border-[#1DAA67] hover:text-white ${focusRing}`;
 
 /** Visually hidden suffix so screen readers announce the new tab. */
@@ -157,8 +160,9 @@ export default function HubPage() {
                 </div>
                 <h2 className="mt-2 text-2xl font-bold tracking-tight">Give 8 guitar lessons</h2>
                 <p className="mt-3 leading-relaxed text-gray-300">
-                  Eight 30-minute private lessons with me at Legacy Music Studio in Lewisville, on Mondays or
-                  Tuesdays. I&rsquo;ll email you a printable gift certificate within 24 hours.
+                  Eight 30-minute private lessons with me at Legacy Music Studio in Lewisville, an easy drive from
+                  Frisco, The Colony, Carrollton and Plano. Mondays and Tuesdays, mornings through evenings,
+                  including daytime spots for adults.
                 </p>
                 <p className="mt-4 text-3xl font-bold tracking-tight">$320</p>
                 <a
@@ -171,6 +175,12 @@ export default function HubPage() {
                   Buy a gift certificate
                   {giftExternal && <NewTab />}
                 </a>
+                <p className="mt-4 text-sm leading-relaxed text-gray-400">
+                  <span className="font-semibold text-gray-200">Spots are limited.</span> Each student gets a
+                  reserved weekly time, so give this to someone ready to show up every week. Your printable
+                  certificate arrives by email within 24 hours, and your recipient books their time with me within
+                  30 days. Lessons missed without 24 hours&rsquo; notice count as used.
+                </p>
                 <p className="mt-4 text-center text-sm leading-relaxed text-gray-400">
                   Prefer Argyle? I can set up a lesson gift at New Song School of the Arts.{' '}
                   <a
@@ -181,6 +191,26 @@ export default function HubPage() {
                     Email me
                   </a>
                 </p>
+              </Card>
+            )}
+
+            {/* ───── January openings ───── */}
+            {SHOW_JANUARY && (
+              <Card>
+                <div className="flex items-center gap-2.5">
+                  <CalendarDays className="h-6 w-6 text-[#1DAA67]" strokeWidth={2} aria-hidden="true" />
+                  <Eyebrow>Now booking January</Eyebrow>
+                </div>
+                <h2 className="mt-2 text-2xl font-bold tracking-tight">Weekly lessons in Lewisville</h2>
+                <p className="mt-3 leading-relaxed text-gray-300">
+                  30-minute private lessons at Legacy Music Studio on Mondays and Tuesdays, mornings through
+                  evenings. Daytime spots are open for adults. An easy drive from Frisco, The Colony, Carrollton and
+                  Plano.
+                </p>
+                <p className="mt-3 text-sm font-semibold text-gray-200">Spots are limited.</p>
+                <a href={LESSONS_LEGACY_MAILTO} onClick={hit('january-legacy')} className={secondaryButton}>
+                  Ask about a time
+                </a>
               </Card>
             )}
 
