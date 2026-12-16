@@ -7,9 +7,12 @@ import {
   ARTISTS,
   CLASSES_URL,
   FACEBOOK,
+  GIFT_CAP,
   GIFT_CHECKOUT_URL,
   GIFT_FALLBACK_MAILTO,
   GIFT_NEW_SONG_MAILTO,
+  GIFT_SOLD_OUT,
+  GIFT_WAITLIST_MAILTO,
   INSTAGRAM,
   LESSONS_LEGACY_MAILTO,
   SHOW_CLASSES,
@@ -162,19 +165,39 @@ export default function HubPage() {
                 <p className="mt-3 leading-relaxed text-gray-300">
                   Eight 30-minute private lessons with me, or four 1-hour lessons for adult students, at Legacy
                   Music Studio in Lewisville, an easy drive from Frisco, The Colony, Carrollton and Plano. Mondays
-                  and Tuesdays, mornings through evenings, including daytime spots for adults.
+                  9&nbsp;a.m.&ndash;7&nbsp;p.m. and Tuesdays noon&ndash;7&nbsp;p.m., including daytime spots for adults
+                  and homeschoolers.
                 </p>
-                <p className="mt-4 text-3xl font-bold tracking-tight">$320</p>
-                <a
-                  href={giftHref}
-                  {...(giftExternal ? { target: '_blank', rel: 'noopener' } : {})}
-                  onClick={hit('gift')}
-                  data-gift-mode={giftExternal ? 'checkout' : 'mailto'}
-                  className={primaryButton}
-                >
-                  Buy a gift certificate
-                  {giftExternal && <NewTab />}
-                </a>
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <p className="text-3xl font-bold tracking-tight">$320</p>
+                  {GIFT_SOLD_OUT ? (
+                    <p className="rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-gray-200">
+                      Sold out for this season
+                    </p>
+                  ) : (
+                    GIFT_CAP > 0 && (
+                      <p className="rounded-full bg-[#1DAA67]/15 px-3 py-1 text-sm font-semibold text-[#5FD49A]">
+                        Only {GIFT_CAP} available this Christmas
+                      </p>
+                    )
+                  )}
+                </div>
+                {GIFT_SOLD_OUT ? (
+                  <a href={GIFT_WAITLIST_MAILTO} onClick={hit('gift-waitlist')} className={secondaryButton}>
+                    Sold out &middot; Join the waitlist
+                  </a>
+                ) : (
+                  <a
+                    href={giftHref}
+                    {...(giftExternal ? { target: '_blank', rel: 'noopener' } : {})}
+                    onClick={hit('gift')}
+                    data-gift-mode={giftExternal ? 'checkout' : 'mailto'}
+                    className={primaryButton}
+                  >
+                    Buy a gift certificate
+                    {giftExternal && <NewTab />}
+                  </a>
+                )}
                 <p className="mt-4 text-sm leading-relaxed text-gray-400">
                   <span className="font-semibold text-gray-200">Spots are limited.</span> Each student gets a
                   reserved weekly time, so give this to someone ready to show up every week. Your printable
@@ -203,9 +226,10 @@ export default function HubPage() {
                 </div>
                 <h2 className="mt-2 text-2xl font-bold tracking-tight">Weekly lessons in Lewisville</h2>
                 <p className="mt-3 leading-relaxed text-gray-300">
-                  Private lessons at Legacy Music Studio on Mondays and Tuesdays, mornings through evenings: 30
-                  minutes for younger students, 45 minutes or an hour for adults. Daytime spots are open for adults.
-                  An easy drive from Frisco, The Colony, Carrollton and Plano.
+                  Private lessons at Legacy Music Studio, Mondays 9&nbsp;a.m.&ndash;7&nbsp;p.m. and Tuesdays
+                  noon&ndash;7&nbsp;p.m.: 30 minutes for younger students, 45 minutes or an hour for adults. Daytime
+                  spots are open for adults and homeschoolers. An easy drive from Frisco, The Colony, Carrollton and
+                  Plano.
                 </p>
                 <p className="mt-3 text-sm font-semibold text-gray-200">Spots are limited.</p>
                 <a href={LESSONS_LEGACY_MAILTO} onClick={hit('january-legacy')} className={secondaryButton}>

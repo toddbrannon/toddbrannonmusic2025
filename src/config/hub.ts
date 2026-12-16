@@ -16,6 +16,12 @@ export const GIFT_NEW_SONG_MAILTO =
   'mailto:todd@toddbrannonmusic.com?subject=Gift%20lessons%20at%20New%20Song%20(Argyle)&body=Hi%20Todd%2C%20I%27d%20like%20to%20give%20guitar%20lessons%20at%20New%20Song%20School%20of%20the%20Arts%20in%20Argyle.%20My%20phone%20number%20is%3A%20';
 
 export const SHOW_GIFT = true;
+/** How many gift certificates are for sale (shown as "Only N available"). Match Stripe's payment limit. 0 hides the line. */
+export const GIFT_CAP = 8;
+/** Flip to true when Stripe's payment limit is reached: the button becomes a waitlist email. */
+export const GIFT_SOLD_OUT = false;
+export const GIFT_WAITLIST_MAILTO =
+  'mailto:todd@toddbrannonmusic.com?subject=Gift%20certificate%20waitlist&body=Hi%20Todd%2C%20please%20add%20me%20to%20the%20waitlist%20for%20a%20guitar%20lesson%20gift%20certificate.%0A%0AMy%20phone%20number%3A%20';
 /** "Now booking January" card for regular weekly lessons at Legacy. */
 export const SHOW_JANUARY = true;
 export const LESSONS_LEGACY_MAILTO =
