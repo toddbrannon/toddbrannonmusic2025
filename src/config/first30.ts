@@ -121,7 +121,7 @@ export const FIRST30_LESSONS: First30Lesson[] = [
     heading: '30 days ago you couldn’t do this',
     intro:
       'Look what you’ve done: tuning, 4 chords, real songs, a riff and a practice habit. Most people quit before they get here. You didn’t.',
-    assignment: 'Keep playing. Ready for more? My January group class starts soon, and I have a few private lesson spots open.',
+    assignment: 'Keep playing. Ready for more? My next group class starts soon, and I have a few private lesson spots open at Legacy Music Studio in Lewisville.',
     youtubeId: '',
   },
 ];
