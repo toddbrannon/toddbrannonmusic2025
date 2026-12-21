@@ -18,6 +18,7 @@ import CheckEmail from './pages/playbook/CheckEmail';
 import DownloadPage from './pages/playbook/DownloadPage';
 import GiftLanding from './pages/first30/GiftLanding';
 import GiftThanks from './pages/first30/GiftThanks';
+import LessonPage from './pages/first30/LessonPage';
 
 // A client-side route change keeps the previous scroll offset, so following a
 // link from halfway down a page drops you halfway down the next one. Anchors
@@ -77,6 +78,8 @@ function App() {
           The card's QR code goes to /first30, a server.js redirect to Kit. */}
       <Route path="/gift" element={<GiftLanding />} />
       <Route path="/gift/thanks" element={<GiftThanks />} />
+      {/* Lesson pages the 10 emails link to; videos set in src/config/first30.ts */}
+      <Route path="/first30/:lesson" element={<LessonPage />} />
       {/* The link-in-bio hub (placeholder until it's built). */}
       <Route path="/" element={<RootRoute />} />
       </Routes>

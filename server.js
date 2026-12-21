@@ -362,6 +362,13 @@ app.get('/first30', (req, res) => {
   res.redirect(302, FIRST30_SIGNUP_URL || '/gift');
 });
 
+// /first30/1 … /first30/10 are the lesson pages the emails link to (React
+// routes). Keep them out of search results; the SPA fallback serves them.
+app.get('/first30/:lesson', (req, res, next) => {
+  res.set('X-Robots-Tag', 'noindex');
+  next();
+});
+
 // ─────────────────────────────────────────────────
 // STATIC / SPA CATCH-ALL (must be last)
 // ─────────────────────────────────────────────────
