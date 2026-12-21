@@ -22,6 +22,8 @@ import {
 } from '../config/hub';
 import portrait from '../assets/hub/todd-portrait-320.jpg';
 import cover800 from '../assets/playbook/page-01-800.jpg';
+import { FIRST30_PRICE, SHOW_FIRST30_ON_HUB } from '../config/first30';
+import first30Card from '../assets/first30/card-phone-360.jpg';
 
 // The link-in-bio page Instagram points at. One centered column, mostly read
 // on phones. Same ground and accents as the Playbook pages.
@@ -214,6 +216,34 @@ export default function HubPage() {
                     Email me
                   </a>
                 </p>
+              </Card>
+            )}
+
+            {/* ───── First 30 Days gift ($29 digital) ───── */}
+            {SHOW_FIRST30_ON_HUB && (
+              <Card>
+                <div className="flex gap-4">
+                  <img
+                    src={first30Card}
+                    alt="The First 30 Days on Guitar gift card."
+                    width={360}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-[128px] w-[72px] shrink-0 rounded-sm object-cover shadow-lg ring-1 ring-white/15"
+                  />
+                  <div className="min-w-0">
+                    <Eyebrow>Gift &middot; Instant download</Eyebrow>
+                    <h2 className="mt-2 text-xl font-bold leading-tight tracking-tight">Your First 30 Days on Guitar</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-300">
+                      A printable card that unlocks 10 short video lessons from me, emailed over 30 days, so the new
+                      guitar doesn&rsquo;t end up in the closet by February. {FIRST30_PRICE}.
+                    </p>
+                  </div>
+                </div>
+                <Link to="/gift" onClick={hit('first30')} className={secondaryButton}>
+                  Give the First 30 Days
+                </Link>
               </Card>
             )}
 
