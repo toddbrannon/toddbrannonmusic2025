@@ -353,18 +353,14 @@ app.get('/together{/:channel}', (req, res) => {
 });
 
 // toddbrannonmusic.com/first30 is the QR code and link printed on the First 30
-// Days gift card. It forwards to the Kit sign-up page (tag first30), so the
-// printed card never breaks if that page moves: change the URL here instead.
-// Until it's set, the link falls back to the sales page.
-const FIRST30_SIGNUP_URL = '';
+// Days gift card. It is the sign-up page itself (a React route that posts to the
+// Kit form set in src/config/first30.ts), so the printed card never depends on
+// a Kit-hosted URL.
 
-app.get('/first30', (req, res) => {
-  res.redirect(302, FIRST30_SIGNUP_URL || '/gift');
-});
-
-// /first30/1 … /first30/10 are the lesson pages the emails link to (React
-// routes). Keep them out of search results; the SPA fallback serves them.
-app.get('/first30/:lesson', (req, res, next) => {
+// /first30 (sign-up) and /first30/1 … /first30/10 (the lesson pages the emails
+// link to) are React routes. Keep them out of search results; the SPA fallback
+// serves them.
+app.get(['/first30', '/first30/:lesson'], (req, res, next) => {
   res.set('X-Robots-Tag', 'noindex');
   next();
 });
