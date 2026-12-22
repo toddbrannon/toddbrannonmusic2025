@@ -12,7 +12,7 @@ export const FIRST30_CHECKOUT_URL = 'https://buy.stripe.com/3cI28s3hwbC3aUC7636k
  * while editing the form in Kit (app.kit.com/forms/designers/<ID>/edit).
  * Its incentive (confirmation) email must be off so Lesson 1 sends right away.
  */
-export const FIRST30_KIT_FORM_ID = '';
+export const FIRST30_KIT_FORM_ID = '10370502';
 
 /** Show the card on the link-in-bio hub at "/". */
 export const SHOW_FIRST30_ON_HUB = true;
