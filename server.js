@@ -352,6 +352,19 @@ app.get('/together{/:channel}', (req, res) => {
   res.redirect(302, query ? `/guitar-together?${query}` : '/guitar-together');
 });
 
+// toddbrannonmusic.com/first30 is the QR code and link printed on the First 30
+// Days gift card. It is the sign-up page itself (a React route that posts to the
+// Kit form set in src/config/first30.ts), so the printed card never depends on
+// a Kit-hosted URL.
+
+// /first30 (sign-up) and /first30/1 … /first30/10 (the lesson pages the emails
+// link to) are React routes. Keep them out of search results; the SPA fallback
+// serves them.
+app.get(['/first30', '/first30/:lesson'], (req, res, next) => {
+  res.set('X-Robots-Tag', 'noindex');
+  next();
+});
+
 // ─────────────────────────────────────────────────
 // STATIC / SPA CATCH-ALL (must be last)
 // ─────────────────────────────────────────────────
@@ -395,6 +408,20 @@ const ROUTE_META = {
     image: `${SITE_ORIGIN}/og/playbook.jpg`,
     noindex: true,
     canonical: `${SITE_ORIGIN}/playbook`, // a shared link should preview and point at the landing page
+  },
+  '/gift': {
+    title: 'Your First 30 Days on Guitar: a $29 gift | Todd Brannon Music',
+    description:
+      'Give the guitar, and a plan to play it. A printable gift card that unlocks 10 short video lessons from Todd Brannon, emailed over 30 days. Instant download.',
+    image: `${SITE_ORIGIN}/og/first30.jpg`,
+    canonical: `${SITE_ORIGIN}/gift`,
+  },
+  '/gift/thanks': {
+    title: 'Your gift is ready | Todd Brannon Music',
+    description: 'Download your First 30 Days on Guitar gift card.',
+    image: `${SITE_ORIGIN}/og/first30.jpg`,
+    noindex: true,
+    canonical: `${SITE_ORIGIN}/gift`, // a shared link should preview and point at the sales page
   },
   '/guitar-together': {
     title: "You've Always Wanted to Play Guitar | Guitar Together",

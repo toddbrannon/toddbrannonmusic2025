@@ -16,6 +16,10 @@ import HubPage from './pages/HubPage';
 import PlaybookLanding from './pages/playbook/PlaybookLanding';
 import CheckEmail from './pages/playbook/CheckEmail';
 import DownloadPage from './pages/playbook/DownloadPage';
+import GiftLanding from './pages/first30/GiftLanding';
+import GiftThanks from './pages/first30/GiftThanks';
+import LessonPage from './pages/first30/LessonPage';
+import SignupPage from './pages/first30/SignupPage';
 
 // A client-side route change keeps the previous scroll offset, so following a
 // link from halfway down a page drops you halfway down the next one. Anchors
@@ -71,6 +75,13 @@ function App() {
       <Route path="/playbook" element={<PlaybookLanding />} />
       <Route path="/playbook/check-email" element={<CheckEmail />} />
       <Route path="/playbook/download" element={<DownloadPage />} />
+      {/* First 30 Days gift: sales page, then Stripe redirects to the downloads.
+          The card's QR code goes to /first30, the sign-up page (posts to Kit). */}
+      <Route path="/gift" element={<GiftLanding />} />
+      <Route path="/gift/thanks" element={<GiftThanks />} />
+      {/* Lesson pages the 10 emails link to; videos set in src/config/first30.ts */}
+      <Route path="/first30" element={<SignupPage />} />
+      <Route path="/first30/:lesson" element={<LessonPage />} />
       {/* The link-in-bio hub (placeholder until it's built). */}
       <Route path="/" element={<RootRoute />} />
       </Routes>
