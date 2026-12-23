@@ -413,13 +413,13 @@ const ROUTE_META = {
     title: 'Your First 30 Days on Guitar: a $29 gift | Todd Brannon Music',
     description:
       'Give the guitar, and a plan to play it. A printable gift card that unlocks 10 short video lessons from Todd Brannon, emailed over 30 days. Instant download.',
-    image: `${SITE_ORIGIN}/og/first30.jpg`,
+    image: `${SITE_ORIGIN}/og/first30.jpg?v=2`,
     canonical: `${SITE_ORIGIN}/gift`,
   },
   '/gift/thanks': {
     title: 'Your gift is ready | Todd Brannon Music',
     description: 'Download your First 30 Days on Guitar gift card.',
-    image: `${SITE_ORIGIN}/og/first30.jpg`,
+    image: `${SITE_ORIGIN}/og/first30.jpg?v=2`,
     noindex: true,
     canonical: `${SITE_ORIGIN}/gift`, // a shared link should preview and point at the sales page
   },
