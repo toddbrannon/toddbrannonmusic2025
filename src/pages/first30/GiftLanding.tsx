@@ -82,7 +82,7 @@ export default function GiftLanding() {
                 src={card720}
                 srcSet={`${card360} 360w, ${card720} 720w`}
                 sizes="(min-width: 1024px) 300px, 240px"
-                alt="The gift card: “A gift for you. Your First 30 Days on Guitar,” with space for a QR code and the steps to start Lesson 1."
+                alt="The gift card: “A gift for you. Your First 30 Days on Guitar,” with a blurred QR code and the steps to start Lesson 1."
                 width={720}
                 height={1280}
                 loading="eager"
