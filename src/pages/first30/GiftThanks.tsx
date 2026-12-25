@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Copy, Download, FileText, Smartphone } from 'lucide-react';
 import SiteFooter from '../../components/SiteFooter';
 import { trackEvent } from '../../analytics';
 import { FIRST30_FILES, FIRST30_SHORT_LINK } from '../../config/first30';
-import { eyebrow, focusRing, link, page, quietButton, serif } from './theme';
+import { eyebrow, focusRing, link, page, primaryButton, quietButton, serif } from './theme';
 
 // Stripe's Payment Link redirects here after payment. Not gated: the files
 // are low-stakes, and the lessons themselves are free at /first30 anyway.
 
-const PAGE_TITLE = 'Your gift is ready | Todd Brannon Music';
+const PAGE_TITLE = 'You’re in | Your First 30 Days on Guitar';
 
 const TEXT_MESSAGE = `Merry Christmas! Your gift: 30 days of guitar lessons from Todd Brannon. Open this to get Lesson 1: https://${FIRST30_SHORT_LINK}`;
 
@@ -79,15 +80,25 @@ export default function GiftThanks() {
           <div className="mx-auto max-w-2xl">
             <p className={eyebrow}>Thank you</p>
             <h1 className={`${serif} mt-4 text-5xl leading-[1.02] tracking-tight sm:text-6xl`}>
-              Your gift is <span className="italic text-[#8A6A2B]">ready.</span>
+              You&rsquo;re <span className="italic text-[#8A6A2B]">in.</span>
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-[#4A3F33]">
-              Download the card below and save it somewhere you&rsquo;ll find it. Your receipt from Stripe is in your
-              email, and you can come back to this page any time.
+              Your receipt from Stripe is in your email, and you can come back to this page any time.
             </p>
 
-            <h2 className="sr-only">Downloads</h2>
-            <ul className="mt-8 space-y-3">
+            <div className="mt-8 rounded-xl border border-[#A07A35] bg-[#FFFDF8] p-5 sm:p-6">
+              <h2 className={`${serif} text-3xl leading-tight`}>This is for me</h2>
+              <p className="mt-2 text-[#4A3F33]">
+                Tell me where to send your lessons. Lesson 1 arrives right away, then a new one every 3 days.
+              </p>
+              <Link to="/first30" onClick={() => trackEvent('first30_self_start')} className={`${primaryButton} mt-4`}>
+                Start Lesson 1
+              </Link>
+            </div>
+
+            <h2 className={`${serif} mt-12 text-3xl leading-tight`}>Giving it as a gift?</h2>
+            <p className="mt-2 text-[#4A3F33]">Download the card and save it somewhere you&rsquo;ll find it.</p>
+            <ul className="mt-5 space-y-3">
               {downloads.map(({ key, href, title, note, Icon }) => (
                 <li key={key}>
                   <a

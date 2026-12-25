@@ -102,10 +102,10 @@ export default function SignupPage() {
               ) : (
                 <>
                   <h1 className={`${serif} mt-4 text-5xl leading-[1.02] tracking-tight [text-wrap:balance] sm:text-6xl`}>
-                    Merry Christmas. <span className="italic text-[#8A6A2B]">Let&rsquo;s get you playing.</span>
+                    Your first 30 days <span className="italic text-[#8A6A2B]">start here.</span>
                   </h1>
                   <p className="mt-6 text-lg leading-relaxed text-[#4A3F33]">
-                    Someone who loves you wants you to actually play that guitar. Over the next 30 days I&rsquo;ll send
+                    Let&rsquo;s get you playing. Over the next 30 days I&rsquo;ll send
                     you 10 short video lessons, one every few days. Each one takes about 10 minutes, and each one builds
                     on the last. Lesson 1 is ready right now.
                   </p>
@@ -169,7 +169,7 @@ export default function SignupPage() {
                       aria-disabled={submitting}
                       className={`${primaryButton} disabled:cursor-wait disabled:opacity-70`}
                     >
-                      {submitting ? 'Unwrapping…' : 'Unwrap Lesson 1'}
+                      {submitting ? 'Starting…' : 'Start Lesson 1'}
                     </button>
 
                     {status === 'error' && (
