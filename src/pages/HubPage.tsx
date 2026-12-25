@@ -233,16 +233,16 @@ export default function HubPage() {
                     className="h-[128px] w-[72px] shrink-0 rounded-sm object-cover shadow-lg ring-1 ring-white/15"
                   />
                   <div className="min-w-0">
-                    <Eyebrow>Gift &middot; Instant download</Eyebrow>
+                    <Eyebrow>New &middot; 10 video lessons</Eyebrow>
                     <h2 className="mt-2 text-xl font-bold leading-tight tracking-tight">Your First 30 Days on Guitar</h2>
                     <p className="mt-2 text-sm leading-relaxed text-gray-300">
-                      A printable card that unlocks 10 short video lessons from me, emailed over 30 days, so the new
-                      guitar doesn&rsquo;t end up in the closet by February. {FIRST30_PRICE}.
+                      10 short video lessons from me, emailed over 30 days, so your guitar doesn&rsquo;t end up in the closet. For you, or as a gift. {FIRST30_PRICE}.
                     </p>
                   </div>
                 </div>
                 <Link to="/gift" onClick={hit('first30')} className={secondaryButton}>
-                  Give the First 30 Days
+                  Start the First 30 Days
+
                 </Link>
               </Card>
             )}

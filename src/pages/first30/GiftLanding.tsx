@@ -11,24 +11,24 @@ import portrait from '../../assets/hub/todd-portrait-320.jpg';
 // Sales page for the $29 gift. Sells the worry (the guitar in the closet by
 // February), then the plan, then the button. Copy: the Gift Launch Kit doc.
 
-const PAGE_TITLE = 'Your First 30 Days on Guitar: a $29 gift | Todd Brannon Music';
+const PAGE_TITLE = 'Your First 30 Days on Guitar: 10 video lessons, $29 | Todd Brannon Music';
 
 const perfectFor = [
-  'A son or daughter getting their first guitar this Christmas',
-  'A spouse or partner who’s said “I want to learn guitar” for years',
+  'Anyone who just got a guitar and doesn’t know where to start',
   'Anyone who owns a guitar, watches lessons online, and never gets past the first few chords',
+  'A gift for a son, daughter, spouse or partner with a guitar they keep meaning to learn',
 ];
 
 const howItWorks = [
-  'Buy it, and the gift card downloads instantly.',
-  'Print it (5x7 card stock looks great) or text the phone version.',
-  'They scan the code Christmas morning, and Lesson 1 is waiting.',
+  'Buy it, and you’re in right away.',
+  'Tap “Start Lesson 1.” Giving it as a gift? Print the gift card or text the phone version.',
+  'Lesson 1 arrives right away, then a new lesson lands in the inbox every 3 days.',
 ];
 
 const smallPrint = [
   'Works with acoustic or electric guitar. Ages 8 and up, no experience needed.',
   'Left-handed? The lessons work the same; just mirror the hands.',
-  'Instant download, so it’s never too late. Buy it on Christmas Eve, print it that night.',
+  'Instant access. Start today, from anywhere in the world.',
   'Not happy? Email me within 30 days for a full refund.',
 ];
 
@@ -39,7 +39,7 @@ function BuyButton({ where }: { where: string }) {
       onClick={() => trackEvent('first30_buy_click', { where })}
       className={primaryButton}
     >
-      Give the First 30 Days, {FIRST30_PRICE}
+      Start the First 30 Days, {FIRST30_PRICE}
     </a>
   );
 }
@@ -64,17 +64,17 @@ export default function GiftLanding() {
         <section className="px-6 pb-16 pt-10 sm:pt-16">
           <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
             <div>
-              <p className={eyebrow}>A Christmas gift &middot; Instant download</p>
+              <p className={eyebrow}>10 video lessons &middot; 30 days</p>
               <h1 className={`${serif} mt-4 text-[44px] leading-[1.02] tracking-tight [text-wrap:balance] sm:text-6xl`}>
-                Give the guitar. <span className="italic text-[#8A6A2B]">I&rsquo;ll make sure they actually play it.</span>
+                Got a guitar? <span className="italic text-[#8A6A2B]">I&rsquo;ll get you through your first 30 days.</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#4A3F33]">
                 <span className="font-semibold text-[#2A2118]">Your First 30 Days on Guitar:</span> 10 short video
-                lessons, delivered by email, from a working musician and teacher. {FIRST30_PRICE}, instant download.
+                lessons, delivered by email, from a working musician and teacher. {FIRST30_PRICE}, start today.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
                 <BuyButton where="hero" />
-                <p className="text-sm text-[#4A3F33]">Print it at home, even on Christmas Eve.</p>
+                <p className="text-sm text-[#4A3F33]">For you, or to give as a gift.</p>
               </div>
             </div>
             <div className="flex justify-center">
@@ -98,11 +98,10 @@ export default function GiftLanding() {
           <div className="mx-auto max-w-2xl">
             <h2 className={`${serif} text-4xl leading-tight sm:text-5xl`}>You know how this goes.</h2>
             <p className="mt-6 text-lg leading-relaxed text-[#4A3F33]">
-              The guitar comes out of the box Christmas morning. There&rsquo;s a week of excitement. Then the holidays
-              end, life gets busy, the strings hurt, and by February it&rsquo;s leaning in a corner.
+              A new guitar gets a week of excitement. Then life gets busy, the strings hurt, the videos online all say something different, and it ends up leaning in a corner.
             </p>
             <p className="mt-4 text-lg font-semibold leading-relaxed">
-              It&rsquo;s not because they can&rsquo;t learn. It&rsquo;s because nobody gave them a plan.
+              It&rsquo;s not because you can&rsquo;t learn. It&rsquo;s because nobody gave you a plan.
             </p>
 
             <div className="my-12">
@@ -113,9 +112,7 @@ export default function GiftLanding() {
               This is <span className="italic text-[#8A6A2B]">that plan.</span>
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-[#4A3F33]">
-              You give a beautiful card. They scan it, and a short video lesson lands in their inbox every few days for
-              a month: what to play, how to practice, and what to do next. No searching YouTube. No guessing. Even if the
-              holidays get crazy, the next lesson shows up and pulls them back in.
+              A short video lesson lands in your inbox every few days for a month: what to play, how to practice, and what to do next. No searching YouTube. No guessing. Even when life gets busy, the next lesson shows up and pulls you back in. Giving it as a gift? You also get a printable card they scan to start.
             </p>
           </div>
         </section>
@@ -193,7 +190,7 @@ export default function GiftLanding() {
               <p className={`${serif} text-3xl leading-tight sm:text-4xl`}>
                 Your First <span className="italic text-[#8A6A2B]">30 Days</span> on Guitar
               </p>
-              <p className="mt-2 text-[#4A3F33]">Gift edition &middot; {FIRST30_PRICE} &middot; Instant download</p>
+              <p className="mt-2 text-[#4A3F33]">10 video lessons &middot; {FIRST30_PRICE} &middot; Start today</p>
               <div className="mt-6">
                 <BuyButton where="bottom" />
               </div>

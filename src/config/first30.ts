@@ -51,7 +51,7 @@ export type First30Lesson = {
 export const FIRST30_LESSONS: First30Lesson[] = [
   {
     day: 1,
-    title: 'Unbox, tune, and hold it right',
+    title: 'Make your new guitar sound right on day one',
     heading: 'Unbox it, tune it, hold it',
     intro: 'Today is simple: get in tune, sit with the guitar the right way, and play a few clean notes.',
     assignment: 'Tune up and play each string 5 times, clean. See you in 3 days.',
@@ -59,7 +59,7 @@ export const FIRST30_LESSONS: First30Lesson[] = [
   },
   {
     day: 4,
-    title: 'Your first 2 chords',
+    title: 'Two chords your fingers can actually reach',
     heading: 'Your first 2 chords',
     intro: 'Today you learn Em and G. Those two chords alone will get you into real songs.',
     assignment: 'Switch slowly between Em and G 20 times. Slow is fast.',
@@ -67,7 +67,7 @@ export const FIRST30_LESSONS: First30Lesson[] = [
   },
   {
     day: 7,
-    title: 'Your first song',
+    title: 'A real song by week one, not just exercises',
     heading: 'You’re playing a song',
     intro: 'Add one easy strum to Em and G, and you’re playing music.',
     assignment: 'Play along with the video 3 times today. Then play it for someone in your house.',
@@ -75,7 +75,7 @@ export const FIRST30_LESSONS: First30Lesson[] = [
   },
   {
     day: 10,
-    title: 'Adding C and D',
+    title: 'Break out of the same two chords',
     heading: 'C and D (your toolbox just doubled)',
     intro: 'With Em, G, C and D, you can play an enormous number of songs.',
     assignment: 'Hold each new chord for 10 seconds, let go, and grab it again. Do 5 rounds.',
@@ -83,7 +83,7 @@ export const FIRST30_LESSONS: First30Lesson[] = [
   },
   {
     day: 13,
-    title: 'Changing chords faster',
+    title: 'Chord changes without the awkward pause',
     heading: 'Why your chord changes are slow (and the fix)',
     intro:
       'Most beginners lift every finger off the guitar and start over. Here are the 3 mistakes I see most and what to do instead.',
@@ -92,7 +92,7 @@ export const FIRST30_LESSONS: First30Lesson[] = [
   },
   {
     day: 16,
-    title: 'The 4-chord song behind hundreds of hits',
+    title: 'The 4 chords that unlock songs you know',
     heading: 'The 4 chords behind hundreds of songs',
     intro: 'G, D, Em, C. Put them in this order and you’ll hear songs you know everywhere.',
     assignment: 'Loop the progression for 3 minutes without stopping, even if it’s messy.',
@@ -100,7 +100,7 @@ export const FIRST30_LESSONS: First30Lesson[] = [
   },
   {
     day: 19,
-    title: 'A 10-minute daily practice plan',
+    title: 'Practice that fits in 10 minutes a day',
     heading: 'The 10-minute practice plan',
     intro: 'You don’t need an hour a day. You need 10 focused minutes, most days. Here’s exactly how to spend them.',
     assignment: 'Put 10 minutes on your calendar for the next 5 days.',
@@ -108,7 +108,7 @@ export const FIRST30_LESSONS: First30Lesson[] = [
   },
   {
     day: 22,
-    title: 'Sore fingers, and how to stay motivated',
+    title: 'Get past sore fingers without quitting',
     heading: 'If your fingers hurt, read this',
     intro:
       'Sore fingertips mean it’s working. Here’s how to build calluses without quitting, and what to do on the days you don’t feel like playing.',
@@ -117,7 +117,7 @@ export const FIRST30_LESSONS: First30Lesson[] = [
   },
   {
     day: 25,
-    title: 'Your first riff',
+    title: 'Your first riff worth showing off',
     heading: 'Your first riff',
     intro: 'Time for something that sounds cool on its own: a single-note riff you can show off.',
     assignment: 'Learn the first half today and the second half tomorrow.',
@@ -125,7 +125,7 @@ export const FIRST30_LESSONS: First30Lesson[] = [
   },
   {
     day: 30,
-    title: 'What’s next',
+    title: 'Know exactly what to learn next',
     heading: '30 days ago you couldn’t do this',
     intro:
       'Look what you’ve done: tuning, 4 chords, real songs, a riff and a practice habit. Most people quit before they get here. You didn’t.',
