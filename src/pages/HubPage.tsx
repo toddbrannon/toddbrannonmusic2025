@@ -1,7 +1,8 @@
-import { useEffect, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarDays, ChevronRight, Disc3, Gift, Play } from 'lucide-react';
 import SiteFooter from '../components/SiteFooter';
+import LessonSlotPicker, { type SlotData } from '../components/LessonSlotPicker';
 import { trackEvent } from '../analytics';
 import {
   ARTISTS,
@@ -124,6 +125,41 @@ export default function HubPage() {
       : GIFT_FALLBACK_MAILTO);
   const selfExternal = Boolean(SELF_CHECKOUT_URL || GIFT_CHECKOUT_URL);
 
+  // Weekly time picker for "Buy for yourself". Until the server has Stripe keys
+  // (or if it can't be reached), the button falls back to the plain checkout link.
+  const [slots, setSlots] = useState<SlotData | null>(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [pickerNotice, setPickerNotice] = useState('');
+  const loadSlots = useCallback(async () => {
+    try {
+      const res = await fetch('/api/lessons/slots', { cache: 'no-store' });
+      setSlots(res.ok ? await res.json() : { enabled: false });
+    } catch {
+      setSlots({ enabled: false });
+    }
+  }, []);
+  useEffect(() => {
+    // Back from Stripe without paying: let the held time go right away.
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('release');
+    const ready = token
+      ? fetch('/api/lessons/release', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token }),
+        }).catch(() => undefined)
+      : Promise.resolve(undefined);
+    if (token) {
+      params.delete('release');
+      const q = params.toString();
+      window.history.replaceState(null, '', `${window.location.pathname}${q ? `?${q}` : ''}${window.location.hash}`);
+      setPickerOpen(true);
+      setPickerNotice('Checkout canceled, so your time was released. Pick a time whenever you’re ready.');
+    }
+    ready.then(loadSlots);
+  }, [loadSlots]);
+  const picker = Boolean(slots?.enabled && slots.days?.length);
+
   return (
     <div className="flex min-h-screen flex-col bg-[#111111] text-white">
       <main id="main-content" className="flex-1 pt-16">
@@ -187,16 +223,34 @@ export default function HubPage() {
                   </a>
                 ) : (
                   <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                    <a
-                      href={selfHref}
-                      {...(selfExternal ? { target: '_blank', rel: 'noopener' } : {})}
-                      onClick={hit('buy-self')}
-                      data-gift-mode={selfExternal ? 'checkout' : 'mailto'}
-                      className={primaryButton.replace('mt-5 ', '')}
-                    >
-                      Buy for yourself
-                      {selfExternal && <NewTab />}
-                    </a>
+                    {picker ? (
+                      <button
+                        type="button"
+                        aria-expanded={pickerOpen}
+                        aria-controls="lesson-picker"
+                        onClick={() => {
+                          if (!pickerOpen) {
+                            hit('buy-self')();
+                            loadSlots();
+                          }
+                          setPickerOpen(!pickerOpen);
+                        }}
+                        className={primaryButton.replace('mt-5 ', '')}
+                      >
+                        {pickerOpen ? 'Pick your time below' : 'Buy for yourself'}
+                      </button>
+                    ) : (
+                      <a
+                        href={selfHref}
+                        {...(selfExternal ? { target: '_blank', rel: 'noopener' } : {})}
+                        onClick={hit('buy-self')}
+                        data-gift-mode={selfExternal ? 'checkout' : 'mailto'}
+                        className={primaryButton.replace('mt-5 ', '')}
+                      >
+                        Buy for yourself
+                        {selfExternal && <NewTab />}
+                      </a>
+                    )}
                     <a
                       href={giftHref}
                       {...(giftExternal ? { target: '_blank', rel: 'noopener' } : {})}
@@ -209,10 +263,16 @@ export default function HubPage() {
                     </a>
                   </div>
                 )}
+                {picker && pickerOpen && !GIFT_SOLD_OUT && slots && (
+                  <div id="lesson-picker">
+                    <LessonSlotPicker data={slots} onReload={loadSlots} notice={pickerNotice} />
+                  </div>
+                )}
                 <p className="mt-4 text-sm leading-relaxed text-gray-400">
                   <span className="font-semibold text-gray-200">Spots are limited.</span> Each student gets a
-                  reserved weekly time and books their first lesson within 30 days. Buying as a gift? Your printable
-                  certificate arrives by email within 24 hours. Lessons missed without 24 hours&rsquo; notice count as
+                  reserved weekly time{picker ? ', picked right here before you pay' : ' and books their first lesson within 30 days'}.
+                  Buying as a gift? Your printable certificate arrives by email within 24 hours, and your recipient
+                  picks their time with me within 30 days. Lessons missed without 24 hours&rsquo; notice count as
                   used.
                 </p>
                 <p className="mt-4 text-center text-sm leading-relaxed text-gray-400">

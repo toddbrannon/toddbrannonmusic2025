@@ -66,7 +66,7 @@
       });
       const data = await res.json();
       if (data.success) {
-        window.location = '/admin';
+        window.location = location.pathname.startsWith('/admin') ? location.pathname : '/admin';
       } else {
         document.getElementById('errorMsg').textContent = data.message || 'Login failed';
       }

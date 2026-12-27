@@ -1,4 +1,5 @@
 import { Pool } from 'pg';
+import { initLessons } from './lessons.js';
 
 export const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
@@ -24,6 +25,8 @@ export async function init() {
     created_at TIMESTAMPTZ DEFAULT NOW()
   );
 `);
+
+  await initLessons(pool);
 
   console.log('✓ Database ready');
 }

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Lesson times · Admin</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: #111; color: #eee; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
+    a { color: #5FD49A; }
+    header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    h1 { font-size: 26px; margin: 0; letter-spacing: -.01em; }
+    h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #9aa; margin: 30px 0 10px; }
+    .lead { color: #aab; margin: 8px 0 0; font-size: 15px; }
+    .warn { background: #3a2a0c; color: #f5c46b; border-radius: 12px; padding: 12px 14px; margin-top: 16px; font-size: 14.5px; }
+    .key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: #aab; margin-top: 14px; }
+    .key span { display: inline-flex; align-items: center; gap: 6px; }
+    .key i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .days { display: grid; gap: 14px; }
+    @media (min-width: 700px) { .days { grid-template-columns: 1fr 1fr; align-items: start; } }
+    .day { background: #1A1A1A; border: 1px solid #2a2a2a; border-radius: 14px; padding: 12px; }
+    .day h3 { margin: 2px 4px 10px; font-size: 18px; display: flex; justify-content: space-between; }
+    .day h3 small { color: #5FD49A; font-size: 13px; font-weight: 600; }
+    .slot { width: 100%; display: grid; grid-template-columns: 82px 1fr; gap: 10px; align-items: center; text-align: left;
+            background: none; border: 0; border-top: 1px solid #2a2a2a; color: inherit; font: inherit; padding: 9px 6px; cursor: pointer; border-radius: 8px; }
+    .slot:hover { background: #222; }
+    .slot:focus-visible { outline: 2px solid #1DAA67; outline-offset: 1px; }
+    .slot .t { font-variant-numeric: tabular-nums; color: #ccd; font-size: 14.5px; }
+    .chip { display: inline-block; font-size: 12.5px; font-weight: 700; border-radius: 20px; padding: 3px 10px; }
+    .open { background: #16321f; color: #5FD49A; }
+    .closed { background: #2b2b2f; color: #b5b8c0; }
+    .booked { background: #1e2a4a; color: #93b4ff; }
+    .hold { background: #3a2a0c; color: #f5c46b; }
+    .note { color: #8f93a0; font-size: 13px; margin-left: 6px; }
+    .slot[disabled] { cursor: default; }
+    .list { display: grid; gap: 10px; }
+    .card { background: #1A1A1A; border: 1px solid #2a2a2a; border-radius: 14px; padding: 14px; }
+    .card b { font-size: 16px; }
+    .card p { margin: 4px 0 0; color: #aab; font-size: 14px; }
+    .card button, .bar button { margin-top: 10px; background: none; color: #eee; border: 1px solid #555; border-radius: 8px; padding: 8px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+    .card button:hover { border-color: #1DAA67; }
+    .empty { color: #8f93a0; font-size: 14.5px; }
+    #msg { min-height: 22px; color: #f5c46b; font-size: 14px; margin-top: 10px; }
+    dialog { background: #1A1A1A; color: #eee; border: 1px solid #333; border-radius: 14px; padding: 18px; width: min(420px, 92vw); }
+    dialog::backdrop { background: #0009; }
+    dialog h3 { margin: 0 0 6px; }
+    dialog input { width: 100%; margin-top: 10px; padding: 10px; border-radius: 8px; border: 1px solid #444; background: #111; color: #eee; font: inherit; }
+    .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+    .row button { border-radius: 8px; padding: 9px 14px; font: inherit; font-weight: 600; cursor: pointer; border: 1px solid #555; background: none; color: #eee; }
+    .row button.go { background: #1DAA67; border-color: #1DAA67; color: #111; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Lesson times</h1>
+    <a href="/admin">&larr; Admin dashboard</a>
+  </header>
+  <p class="lead">This is the weekly grid buyers see on the "Grab 8 guitar lessons" card. Tap an open time to close it (a regular student, a break), or a closed time to put it back on the site.</p>
+  <div id="warn"></div>
+  <div class="key">
+    <span><i class="open"></i>Open on the site</span>
+    <span><i class="closed"></i>Closed by you</span>
+    <span><i class="booked"></i>Booked online</span>
+    <span><i class="hold"></i>Someone is checking out</span>
+  </div>
+  <div id="msg" role="status" aria-live="polite"></div>
+  <section class="days" id="days"></section>
+
+  <h2>Booked online</h2>
+  <div class="list" id="bookings"><p class="empty">Loading…</p></div>
+
+  <h2>Finished</h2>
+  <div class="list" id="history"></div>
+</main>
+
+<dialog id="dlg">
+  <h3 id="dlgTitle"></h3>
+  <p id="dlgText" style="color:#aab;margin:0"></p>
+  <input id="dlgNote" placeholder="Note, e.g. Emma (regular student)" maxlength="200" />
+  <div class="row"><button id="dlgCancel" type="button">Cancel</button><button id="dlgGo" class="go" type="button"></button></div>
+</dialog>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let state = null;
+
+  async function load() {
+    const res = await fetch('/admin/api/lessons');
+    if (res.status === 401) { location.reload(); return; }
+    state = await res.json();
+    render();
+  }
+
+  function render() {
+    $('warn').innerHTML = state.enabled ? '' :
+      '<div class="warn"><b>Online booking is off.</b> Add STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET in Render. Until then the card shows the regular Stripe checkout button. You can still set up your times here.</div>';
+    const blocks = new Map(state.blocks.map((b) => [b.slot_id, b.note]));
+    const owner = new Map();
+    for (const b of state.bookings) for (const s of b.slot_ids) owner.set(s, b);
+
+    $('days').innerHTML = state.schedule.map((d) => {
+      let open = 0;
+      const rows = d.slots.map((s) => {
+        const b = owner.get(s.id);
+        let chip, note = '', action = '';
+        if (b && b.status === 'hold') { chip = '<span class="chip hold">Checking out</span>'; }
+        else if (b) { chip = '<span class="chip booked">Booked</span>'; note = esc(b.student_name || b.buyer_name); }
+        else if (blocks.has(s.id)) { chip = '<span class="chip closed">Closed</span>'; note = esc(blocks.get(s.id)); action = 'open'; }
+        else { chip = '<span class="chip open">Open</span>'; action = 'close'; open++; }
+        return `<button class="slot" data-slot="${s.id}" data-time="${esc(s.time)}" data-day="${esc(d.label)}" data-action="${action}" ${action ? '' : 'disabled'}>
+                  <span class="t">${esc(s.time)}</span><span>${chip}${note ? `<span class="note">${note}</span>` : ''}</span></button>`;
+      }).join('');
+      return `<article class="day"><h3>${esc(d.label)} <small>${open} open</small></h3>${rows}</article>`;
+    }).join('');
+
+    const paid = state.bookings.filter((b) => b.status !== 'hold');
+    $('bookings').innerHTML = paid.length ? paid.map((b) => `
+      <div class="card">
+        <b>${esc(b.when)}</b>${b.status === 'paid_conflict' ? ' <span class="chip hold">Time conflict: contact buyer</span>' : ''}
+        <p>${esc(b.student_name ? `${b.student_name} · bought by ${b.buyer_name}` : b.buyer_name)} · ${b.length_min === 60 ? 'Four 1-hour lessons' : 'Eight 30-minute lessons'}</p>
+        <p><a href="mailto:${esc(b.buyer_email)}">${esc(b.buyer_email)}</a>${b.buyer_phone ? ` · <a href="tel:${esc(b.buyer_phone)}">${esc(b.buyer_phone)}</a>` : ''} · paid ${new Date(b.paid_at).toLocaleDateString()}</p>
+        <button data-free="${b.id}" data-when="${esc(b.when)}">Lessons finished: put this time back on the site</button>
+      </div>`).join('') : '<p class="empty">No online bookings yet.</p>';
+
+    $('history').innerHTML = state.history.length ? state.history.map((b) => `
+      <div class="card"><b>${esc(b.when)}</b><p>${esc(b.buyer_name)} · <a href="mailto:${esc(b.buyer_email)}">${esc(b.buyer_email)}</a> · paid ${new Date(b.paid_at).toLocaleDateString()}</p></div>`).join('')
+      : '<p class="empty">Nothing here yet.</p>';
+  }
+
+  function ask(title, text, go, withNote) {
+    return new Promise((resolve) => {
+      $('dlgTitle').textContent = title; $('dlgText').textContent = text; $('dlgGo').textContent = go;
+      $('dlgNote').value = ''; $('dlgNote').style.display = withNote ? '' : 'none';
+      const done = (ok) => { $('dlg').close(); resolve(ok ? { note: $('dlgNote').value } : null); };
+      $('dlgGo').onclick = () => done(true); $('dlgCancel').onclick = () => done(false);
+      $('dlg').showModal(); (withNote ? $('dlgNote') : $('dlgGo')).focus();
+    });
+  }
+
+  async function post(url, body) {
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({}));
+    $('msg').textContent = res.ok ? '' : (data.error || 'That didn’t work. Try again.');
+    await load();
+  }
+
+  $('days').addEventListener('click', async (e) => {
+    const btn = e.target.closest('.slot'); if (!btn || btn.disabled) return;
+    const { slot, time, day, action } = btn.dataset;
+    if (action === 'close') {
+      const r = await ask(`Close ${day} ${time}?`, 'It disappears from the site until you open it again.', 'Close this time', true);
+      if (r) await post('/admin/api/lessons/block', { slotId: slot, blocked: true, note: r.note });
+    } else if (action === 'open') {
+      const r = await ask(`Open ${day} ${time}?`, 'Buyers will be able to book it on the site.', 'Open this time', false);
+      if (r) await post('/admin/api/lessons/block', { slotId: slot, blocked: false });
+    }
+  });
+
+  $('bookings').addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-free]'); if (!btn) return;
+    const r = await ask(`Free ${btn.dataset.when}?`, 'The booking moves to Finished and this time opens on the site again.', 'Free this time', false);
+    if (r) await post('/admin/api/lessons/free', { bookingId: Number(btn.dataset.free) });
+  });
+
+  load();
+  setInterval(load, 60000);
+</script>
+</body>
+</html>

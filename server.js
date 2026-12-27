@@ -2,6 +2,7 @@ import fs from 'fs';
 import { v4 as uuidv4 } from 'uuid';
 import { pool, init } from './db.js';
 import { sendDownloadLink } from './mailer.js';
+import { registerLessonRoutes } from './lessons.js';
 import dotenv from 'dotenv';
 import express from 'express';
 import session from 'express-session';
@@ -17,7 +18,10 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-app.use(express.json({ limit: '100kb' }));
+// The Stripe webhook needs the raw request body to check its signature, so it
+// skips the JSON parser and brings its own (see lessons.js).
+const jsonParser = express.json({ limit: '100kb' });
+app.use((req, res, next) => (req.path === '/api/stripe/webhook' ? next() : jsonParser(req, res, next)));
 app.use(express.urlencoded({ extended: true }));
 
 app.use(session({
@@ -158,6 +162,17 @@ app.get('/admin', (req, res) => {
   const file = req.session?.user === process.env.ADMIN_USERNAME ? 'admin.html' : 'login.html';
   res.sendFile(join(__dirname, file));
 });
+
+app.get('/admin/lessons', (req, res) => {
+  const file = req.session?.user === process.env.ADMIN_USERNAME ? 'admin-lessons.html' : 'login.html';
+  res.sendFile(join(__dirname, file));
+});
+
+// ─────────────────────────────────────────────────
+// WEEKLY LESSON SLOTS (pick a time, pay on Stripe): see lessons.js
+// ─────────────────────────────────────────────────
+
+registerLessonRoutes(app, { pool, resend, requireAuth, contactEmail: CONTACT_EMAIL });
 
 // ─────────────────────────────────────────────────
 // LEAD MAGNET ROUTES
@@ -395,6 +410,11 @@ const ROUTE_META = {
     image: `${SITE_ORIGIN}/og/playbook.jpg`,
     noindex: true,
     canonical: `${SITE_ORIGIN}/playbook`, // a shared link should preview and point at the landing page
+  },
+  '/lessons/booked': {
+    title: 'You’re booked | Todd Brannon Music',
+    description: 'Your weekly guitar lesson time is reserved.',
+    noindex: true,
   },
   '/guitar-together': {
     title: "You've Always Wanted to Play Guitar | Guitar Together",

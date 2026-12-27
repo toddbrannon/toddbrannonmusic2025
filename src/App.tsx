@@ -13,6 +13,7 @@ import PrivacyPolicy from './PrivacyPolicy';
 import Licensing from './pages/Licensing';
 import GuitarTogether from './pages/GuitarTogether';
 import HubPage from './pages/HubPage';
+import LessonBooked from './pages/LessonBooked';
 import PlaybookLanding from './pages/playbook/PlaybookLanding';
 import CheckEmail from './pages/playbook/CheckEmail';
 import DownloadPage from './pages/playbook/DownloadPage';
@@ -68,6 +69,7 @@ function App() {
       <Route path="/music" element={<HomePage />} />
       {/* Playbook funnel: landing page, then check-email after the Kit signup,
           then download after the Kit confirmation link. Kit points at the last two. */}
+      <Route path="/lessons/booked" element={<LessonBooked />} />
       <Route path="/playbook" element={<PlaybookLanding />} />
       <Route path="/playbook/check-email" element={<CheckEmail />} />
       <Route path="/playbook/download" element={<DownloadPage />} />
