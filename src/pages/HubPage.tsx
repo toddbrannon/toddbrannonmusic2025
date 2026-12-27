@@ -7,12 +7,12 @@ import {
   ARTISTS,
   CLASSES_URL,
   FACEBOOK,
-  GIFT_CAP,
   GIFT_CHECKOUT_URL,
   GIFT_FALLBACK_MAILTO,
   GIFT_NEW_SONG_MAILTO,
   GIFT_SOLD_OUT,
   GIFT_WAITLIST_MAILTO,
+  SELF_CHECKOUT_URL,
   INSTAGRAM,
   LESSONS_LEGACY_MAILTO,
   SHOW_CLASSES,
@@ -117,6 +117,12 @@ export default function HubPage() {
 
   const giftHref = GIFT_CHECKOUT_URL || GIFT_FALLBACK_MAILTO;
   const giftExternal = Boolean(GIFT_CHECKOUT_URL);
+  const selfHref =
+    SELF_CHECKOUT_URL ||
+    (GIFT_CHECKOUT_URL
+      ? `${GIFT_CHECKOUT_URL}${GIFT_CHECKOUT_URL.includes('?') ? '&' : '?'}client_reference_id=self`
+      : GIFT_FALLBACK_MAILTO);
+  const selfExternal = Boolean(SELF_CHECKOUT_URL || GIFT_CHECKOUT_URL);
 
   return (
     <div className="flex min-h-screen flex-col bg-[#111111] text-white">
@@ -159,9 +165,8 @@ export default function HubPage() {
               <Card accent>
                 <div className="flex items-center gap-2.5">
                   <Gift className="h-6 w-6 text-[#1DAA67]" strokeWidth={2} aria-hidden="true" />
-                  <Eyebrow>Christmas gift</Eyebrow>
+                  <h2 className="text-2xl font-bold tracking-tight">Grab 8 guitar lessons</h2>
                 </div>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight">Give 8 guitar lessons</h2>
                 <p className="mt-3 leading-relaxed text-gray-300">
                   Eight 30-minute private lessons with me, or four 1-hour lessons for adult students, at Legacy
                   Music Studio in Lewisville, an easy drive from Frisco, The Colony, Carrollton and Plano. Mondays
@@ -170,16 +175,10 @@ export default function HubPage() {
                 </p>
                 <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
                   <p className="text-3xl font-bold tracking-tight">$320</p>
-                  {GIFT_SOLD_OUT ? (
+                  {GIFT_SOLD_OUT && (
                     <p className="rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-gray-200">
-                      Sold out for this season
+                      Sold out for now
                     </p>
-                  ) : (
-                    GIFT_CAP > 0 && (
-                      <p className="rounded-full bg-[#1DAA67]/15 px-3 py-1 text-sm font-semibold text-[#5FD49A]">
-                        Only {GIFT_CAP} available this Christmas
-                      </p>
-                    )
                   )}
                 </div>
                 {GIFT_SOLD_OUT ? (
@@ -187,25 +186,37 @@ export default function HubPage() {
                     Sold out &middot; Join the waitlist
                   </a>
                 ) : (
-                  <a
-                    href={giftHref}
-                    {...(giftExternal ? { target: '_blank', rel: 'noopener' } : {})}
-                    onClick={hit('gift')}
-                    data-gift-mode={giftExternal ? 'checkout' : 'mailto'}
-                    className={primaryButton}
-                  >
-                    Buy a gift certificate
-                    {giftExternal && <NewTab />}
-                  </a>
+                  <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                    <a
+                      href={selfHref}
+                      {...(selfExternal ? { target: '_blank', rel: 'noopener' } : {})}
+                      onClick={hit('buy-self')}
+                      data-gift-mode={selfExternal ? 'checkout' : 'mailto'}
+                      className={primaryButton.replace('mt-5 ', '')}
+                    >
+                      Buy for yourself
+                      {selfExternal && <NewTab />}
+                    </a>
+                    <a
+                      href={giftHref}
+                      {...(giftExternal ? { target: '_blank', rel: 'noopener' } : {})}
+                      onClick={hit('gift')}
+                      data-gift-mode={giftExternal ? 'checkout' : 'mailto'}
+                      className={secondaryButton.replace('mt-5 ', '')}
+                    >
+                      Buy as a gift
+                      {giftExternal && <NewTab />}
+                    </a>
+                  </div>
                 )}
                 <p className="mt-4 text-sm leading-relaxed text-gray-400">
                   <span className="font-semibold text-gray-200">Spots are limited.</span> Each student gets a
-                  reserved weekly time, so give this to someone ready to show up every week. Your printable
-                  certificate arrives by email within 24 hours, and your recipient books their time with me within
-                  30 days. Lessons missed without 24 hours&rsquo; notice count as used.
+                  reserved weekly time and books their first lesson within 30 days. Buying as a gift? Your printable
+                  certificate arrives by email within 24 hours. Lessons missed without 24 hours&rsquo; notice count as
+                  used.
                 </p>
                 <p className="mt-4 text-center text-sm leading-relaxed text-gray-400">
-                  Prefer Argyle? I can set up a lesson gift at New Song School of the Arts.{' '}
+                  Prefer Argyle? I can set up lessons at New Song School of the Arts.{' '}
                   <a
                     href={GIFT_NEW_SONG_MAILTO}
                     onClick={hit('gift-new-song')}

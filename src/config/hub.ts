@@ -9,19 +9,22 @@ import coverHiautmskiI from '../assets/hub/covers/hiautmski-i.jpg';
 
 /** Stripe Payment Link for the gift certificate. Empty = fall back to a mailto. */
 export const GIFT_CHECKOUT_URL = 'https://buy.stripe.com/6oUeVedWacG72o6fCz6kg04';
+/** Stripe Payment Link for buying the 8 lessons for yourself (no recipient fields).
+ *  Empty = use the gift link, tagged client_reference_id=self so the sale shows as self-purchase in Stripe. */
+export const SELF_CHECKOUT_URL = '';
 export const GIFT_FALLBACK_MAILTO =
   'mailto:todd@toddbrannonmusic.com?subject=Guitar%20lesson%20gift%20certificate';
 /** Argyle gifts go through Todd, who hands the buyer off to New Song to close. */
 export const GIFT_NEW_SONG_MAILTO =
-  'mailto:todd@toddbrannonmusic.com?subject=Gift%20lessons%20at%20New%20Song%20(Argyle)&body=Hi%20Todd%2C%20I%27d%20like%20to%20give%20guitar%20lessons%20at%20New%20Song%20School%20of%20the%20Arts%20in%20Argyle.%20My%20phone%20number%20is%3A%20';
+  'mailto:todd@toddbrannonmusic.com?subject=8%20lessons%20at%20New%20Song%20(Argyle)&body=Hi%20Todd%2C%20I%27m%20interested%20in%208%20guitar%20lessons%20at%20New%20Song%20School%20of%20the%20Arts%20in%20Argyle%20(for%20me%20%2F%20as%20a%20gift).%20My%20phone%20number%20is%3A%20';
 
 export const SHOW_GIFT = true;
-/** How many gift certificates are for sale (shown as "Only N available"). Match Stripe's payment limit. 0 hides the line. */
+/** How many 8-lesson packs are for sale. Match Stripe's payment limit. (No longer shown on the card.) */
 export const GIFT_CAP = 8;
 /** Flip to true when Stripe's payment limit is reached: the button becomes a waitlist email. */
 export const GIFT_SOLD_OUT = false;
 export const GIFT_WAITLIST_MAILTO =
-  'mailto:todd@toddbrannonmusic.com?subject=Gift%20certificate%20waitlist&body=Hi%20Todd%2C%20please%20add%20me%20to%20the%20waitlist%20for%20a%20guitar%20lesson%20gift%20certificate.%0A%0AMy%20phone%20number%3A%20';
+  'mailto:todd@toddbrannonmusic.com?subject=8%20lessons%20waitlist&body=Hi%20Todd%2C%20please%20add%20me%20to%20the%20waitlist%20for%20the%208%20guitar%20lessons%20pack.%0A%0AMy%20phone%20number%3A%20';
 /** "Now booking January" card for regular weekly lessons at Legacy. */
 export const SHOW_JANUARY = true;
 export const LESSONS_LEGACY_MAILTO =
