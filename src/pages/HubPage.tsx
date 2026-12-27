@@ -134,7 +134,8 @@ export default function HubPage() {
   const [pickerNotice, setPickerNotice] = useState('');
   const loadSlots = useCallback(async () => {
     try {
-      const res = await fetch('/api/lessons/slots', { cache: 'no-store' });
+      // Give up after 4 seconds so a slow server never leaves the button stuck.
+      const res = await fetch('/api/lessons/slots', { cache: 'no-store', signal: AbortSignal.timeout(4000) });
       setSlots(res.ok ? await res.json() : { enabled: false });
     } catch {
       setSlots({ enabled: false });
@@ -225,7 +226,17 @@ export default function HubPage() {
                   </a>
                 ) : (
                   <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                    {picker ? (
+                    {slots === null ? (
+                      // Times are still loading: a placeholder, so nobody skips the picker by tapping early.
+                      <button
+                        type="button"
+                        disabled
+                        aria-busy="true"
+                        className={`${primaryButton.replace('mt-5 ', '')} cursor-wait opacity-80`}
+                      >
+                        Buy for yourself
+                      </button>
+                    ) : picker ? (
                       <button
                         type="button"
                         aria-expanded={pickerOpen}
