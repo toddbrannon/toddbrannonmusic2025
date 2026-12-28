@@ -29,7 +29,7 @@ const smallPrint = [
   'Works with acoustic or electric guitar. Ages 8 and up, no experience needed.',
   'Left-handed? The lessons work the same; just mirror the hands.',
   'Instant access. Start today, from anywhere in the world.',
-  'Not happy? Email me within 30 days for a full refund.',
+  'Not happy? Email me within 14 days of purchase for a full refund.',
 ];
 
 function BuyButton({ where }: { where: string }) {
