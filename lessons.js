@@ -401,7 +401,7 @@ export function registerLessonRoutes(app, { pool, resend, requireAuth, contactEm
         metadata: { kind: 'lesson-slot', booking_id: String(booking.id), slots: ids.join(','), length: String(length) },
         payment_intent_data: { description: `${PRODUCT_NAME}: ${when}` },
         custom_text: {
-          submit: { message: `Your weekly time: ${when}. It's held for you for 30 minutes.` },
+          submit: { message: `Your weekly time: ${when.endsWith('.') ? when : `${when}.`} It's held for you for 30 minutes.` },
         },
         custom_fields: [
           {
