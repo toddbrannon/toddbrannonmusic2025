@@ -21,8 +21,8 @@ import Stripe from 'stripe';
 // ── The teaching week shown on the site ─────────────────────────────────────
 // Times are local studio time (Central). Edit here to change the grid.
 export const SCHEDULE = [
-  { key: 'mon', label: 'Monday', plural: 'Mondays', start: '09:00', end: '19:00' },
-  { key: 'tue', label: 'Tuesday', plural: 'Tuesdays', start: '12:00', end: '19:00' },
+  { key: 'mon', label: 'Monday', plural: 'Mondays', start: '17:00', end: '20:00' },
+  { key: 'tue', label: 'Tuesday', plural: 'Tuesdays', start: '17:00', end: '20:00' },
 ];
 const SLOT_MINUTES = 30;
 const PRICE_CENTS = 32000;
