@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { PlayCircle } from 'lucide-react';
 import SiteFooter from '../../components/SiteFooter';
@@ -14,6 +14,8 @@ import { eyebrow, focusRing, link, page, primaryButton, serif } from './theme';
 const LESSONS_EMAIL =
   'mailto:todd@toddbrannonmusic.com?subject=Lessons%20after%20First%2030%20Days&body=Hi%20Todd%2C%20I%20just%20finished%20First%2030%20Days%20and%20I%27d%20like%20to%20keep%20going.%0A%0AGroup%20class%20or%20private%20lessons%3A%20%0ABest%20days%2Ftimes%20for%20me%3A%20';
 
+const TODD_EMAIL = 'todd@toddbrannonmusic.com';
+
 /** Accepts a bare ID or a pasted YouTube link; returns the 11-character ID or ''. */
 function youtubeIdFrom(value: string): string {
   const v = value.trim();
@@ -24,6 +26,18 @@ function youtubeIdFrom(value: string): string {
 
 export default function LessonPage() {
   const { lesson } = useParams();
+  // Some browsers have no mail app set up, so the mailto link does nothing.
+  // The address is shown in full and copied on click, so it always works.
+  const [copied, setCopied] = useState(false);
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(TODD_EMAIL).then(
+      () => {
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 4000);
+      },
+      () => {},
+    );
+  };
   const number = Number(lesson);
   const valid = Number.isInteger(number) && number >= 1 && number <= FIRST30_LESSONS.length;
   const data = valid ? FIRST30_LESSONS[number - 1] : undefined;
@@ -123,11 +137,18 @@ export default function LessonPage() {
             )}
 
             <p className="mt-10 text-sm text-[#4A3F33]">
-              Stuck on something?{' '}
-              <a href="mailto:todd@toddbrannonmusic.com?subject=First%2030%20Days%20question" className={link}>
-                Email me
+              Stuck on something? Email me at{' '}
+              <a
+                href="mailto:todd@toddbrannonmusic.com?subject=First%2030%20Days%20question"
+                onClick={copyEmail}
+                className={link}
+              >
+                {TODD_EMAIL}
               </a>
-              . I read every one.
+              . I read every one.{' '}
+              <span aria-live="polite" className="font-semibold text-[#7E5D24]">
+                {copied ? 'Address copied.' : ''}
+              </span>
             </p>
           </div>
         </section>
