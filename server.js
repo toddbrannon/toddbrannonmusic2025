@@ -370,6 +370,14 @@ app.get('/together{/:channel}', (req, res) => {
   res.redirect(302, query ? `/guitar-together?${query}` : '/guitar-together');
 });
 
+// The First 30 Days sales page moved from /gift to /30days (Dec 30, 2026). Old
+// links and shares keep working, with any tracking tags. /gift/thanks (where
+// Stripe sends buyers) is a separate page and stays put.
+app.get('/gift', (req, res) => {
+  const at = req.originalUrl.indexOf('?');
+  res.redirect(301, `/30days${at === -1 ? '' : req.originalUrl.slice(at)}`);
+});
+
 // toddbrannonmusic.com/first30 is the QR code and link printed on the First 30
 // Days gift card. It is the sign-up page itself (a React route that posts to the
 // Kit form set in src/config/first30.ts), so the printed card never depends on
@@ -432,19 +440,19 @@ const ROUTE_META = {
     description: 'Your weekly guitar lesson time is reserved.',
     noindex: true,
   },
-  '/gift': {
+  '/30days': {
     title: 'Your First 30 Days on Guitar: 10 video lessons, $29 | Todd Brannon Music',
     description:
       'Got a guitar? 10 short video lessons from Todd Brannon, emailed over 30 days, from tuning to your first real songs.',
     image: `${SITE_ORIGIN}/og/first30.jpg?v=4`,
-    canonical: `${SITE_ORIGIN}/gift`,
+    canonical: `${SITE_ORIGIN}/30days`,
   },
   '/gift/thanks': {
     title: 'Your gift is ready | Todd Brannon Music',
     description: 'Download your First 30 Days on Guitar gift card.',
     image: `${SITE_ORIGIN}/og/first30.jpg?v=4`,
     noindex: true,
-    canonical: `${SITE_ORIGIN}/gift`, // a shared link should preview and point at the sales page
+    canonical: `${SITE_ORIGIN}/30days`, // a shared link should preview and point at the sales page
   },
 };
 

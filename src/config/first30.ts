@@ -1,5 +1,5 @@
 // "Your First 30 Days on Guitar" gift edition: the $29 digital gift card.
-// Sales page at /gift, download page at /gift/thanks (Stripe redirects there
+// Sales page at /30days (/gift redirects there), download page at /gift/thanks (Stripe redirects there
 // after payment). The QR code on the card points at /first30, the sign-up page,
 // which subscribes the recipient to the Kit form below. In Kit, a Visual
 // Automation (Joins a form → tag first30 → First 30 Days sequence) sends Lesson 1.

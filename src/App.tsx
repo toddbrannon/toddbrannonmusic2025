@@ -80,7 +80,9 @@ function App() {
       <Route path="/playbook/download" element={<DownloadPage />} />
       {/* First 30 Days gift: sales page, then Stripe redirects to the downloads.
           The card's QR code goes to /first30, the sign-up page (posts to Kit). */}
-      <Route path="/gift" element={<GiftLanding />} />
+      <Route path="/30days" element={<GiftLanding />} />
+      {/* The old sales page link. server.js redirects it too. */}
+      <Route path="/gift" element={<Navigate to="/30days" replace />} />
       <Route path="/gift/thanks" element={<GiftThanks />} />
       {/* Lesson pages the 10 emails link to; videos set in src/config/first30.ts */}
       <Route path="/first30" element={<SignupPage />} />
