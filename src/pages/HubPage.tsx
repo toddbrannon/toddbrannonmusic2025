@@ -199,9 +199,37 @@ export default function HubPage() {
           </header>
 
           <div className="mt-10 space-y-5">
+            {/* ───── First 30 Days gift ($29 digital) ───── */}
+            {SHOW_FIRST30_ON_HUB && (
+              <Card accent>
+                <div className="flex gap-4">
+                  <img
+                    src={first30Card}
+                    alt="The First 30 Days on Guitar gift card."
+                    width={360}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-[128px] w-[72px] shrink-0 rounded-sm object-cover shadow-lg ring-1 ring-white/15"
+                  />
+                  <div className="min-w-0">
+                    <Eyebrow>New &middot; 10 video lessons</Eyebrow>
+                    <h2 className="mt-2 text-xl font-bold leading-tight tracking-tight">Your First 30 Days on Guitar</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-gray-300">
+                      10 short video lessons from me, emailed over 30 days, so your guitar doesn&rsquo;t end up in the closet. For you, or as a gift. {FIRST30_PRICE}.
+                    </p>
+                  </div>
+                </div>
+                <Link to="/gift" onClick={hit('first30')} className={secondaryButton}>
+                  Start the First 30 Days
+
+                </Link>
+              </Card>
+            )}
+
             {/* ───── Gift ───── */}
             {SHOW_GIFT && (
-              <Card accent>
+              <Card>
                 <div className="flex items-center gap-2.5">
                   <Gift className="h-6 w-6 text-[#1DAA67]" strokeWidth={2} aria-hidden="true" />
                   <h2 className="text-2xl font-bold tracking-tight">Grab 8 guitar lessons</h2>
@@ -300,54 +328,6 @@ export default function HubPage() {
               </Card>
             )}
 
-            {/* ───── First 30 Days gift ($29 digital) ───── */}
-            {SHOW_FIRST30_ON_HUB && (
-              <Card>
-                <div className="flex gap-4">
-                  <img
-                    src={first30Card}
-                    alt="The First 30 Days on Guitar gift card."
-                    width={360}
-                    height={640}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-[128px] w-[72px] shrink-0 rounded-sm object-cover shadow-lg ring-1 ring-white/15"
-                  />
-                  <div className="min-w-0">
-                    <Eyebrow>New &middot; 10 video lessons</Eyebrow>
-                    <h2 className="mt-2 text-xl font-bold leading-tight tracking-tight">Your First 30 Days on Guitar</h2>
-                    <p className="mt-2 text-sm leading-relaxed text-gray-300">
-                      10 short video lessons from me, emailed over 30 days, so your guitar doesn&rsquo;t end up in the closet. For you, or as a gift. {FIRST30_PRICE}.
-                    </p>
-                  </div>
-                </div>
-                <Link to="/gift" onClick={hit('first30')} className={secondaryButton}>
-                  Start the First 30 Days
-
-                </Link>
-              </Card>
-            )}
-
-            {/* ───── January openings ───── */}
-            {SHOW_JANUARY && (
-              <Card>
-                <div className="flex items-center gap-2.5">
-                  <CalendarDays className="h-6 w-6 text-[#1DAA67]" strokeWidth={2} aria-hidden="true" />
-                  <Eyebrow>Now booking January</Eyebrow>
-                </div>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight">Weekly lessons in Lewisville</h2>
-                <p className="mt-3 leading-relaxed text-gray-300">
-                  Private lessons at Legacy Music Studio, Mondays and Tuesdays 5&ndash;8&nbsp;p.m.: 30 minutes for
-                  younger students, 45 minutes or an hour for adults. An easy drive from Frisco, The Colony, Carrollton
-                  and Plano.
-                </p>
-                <p className="mt-3 text-sm font-semibold text-gray-200">Spots are limited.</p>
-                <a href={LESSONS_LEGACY_MAILTO} onClick={hit('january-legacy')} className={secondaryButton}>
-                  Ask about a time
-                </a>
-              </Card>
-            )}
-
             {/* ───── Playbook ───── */}
             <Card>
               <div className="flex gap-4">
@@ -372,6 +352,26 @@ export default function HubPage() {
                 Get the free Playbook
               </Link>
             </Card>
+
+            {/* ───── January openings ───── */}
+            {SHOW_JANUARY && (
+              <Card>
+                <div className="flex items-center gap-2.5">
+                  <CalendarDays className="h-6 w-6 text-[#1DAA67]" strokeWidth={2} aria-hidden="true" />
+                  <Eyebrow>Now booking January</Eyebrow>
+                </div>
+                <h2 className="mt-2 text-2xl font-bold tracking-tight">Weekly lessons in Lewisville</h2>
+                <p className="mt-3 leading-relaxed text-gray-300">
+                  Private lessons at Legacy Music Studio, Mondays and Tuesdays 5&ndash;8&nbsp;p.m.: 30 minutes for
+                  younger students, 45 minutes or an hour for adults. An easy drive from Frisco, The Colony, Carrollton
+                  and Plano.
+                </p>
+                <p className="mt-3 text-sm font-semibold text-gray-200">Spots are limited.</p>
+                <a href={LESSONS_LEGACY_MAILTO} onClick={hit('january-legacy')} className={secondaryButton}>
+                  Ask about a time
+                </a>
+              </Card>
+            )}
 
             {/* ───── Classes ───── */}
             {SHOW_CLASSES && (
