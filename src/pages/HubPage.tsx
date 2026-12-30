@@ -220,7 +220,7 @@ export default function HubPage() {
                     </p>
                   </div>
                 </div>
-                <Link to="/30days" onClick={hit('first30')} className={secondaryButton}>
+                <Link to="/first30" onClick={hit('first30')} className={secondaryButton}>
                   Start the First 30 Days
 
                 </Link>

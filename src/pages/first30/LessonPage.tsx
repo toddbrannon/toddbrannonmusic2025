@@ -54,7 +54,7 @@ export default function LessonPage() {
     };
   }, [data, number, videoId]);
 
-  if (!data) return <Navigate to="/30days" replace />;
+  if (!data) return <Navigate to="/first30" replace />;
 
   const isLast = number === FIRST30_LESSONS.length;
   const earlier = FIRST30_LESSONS.slice(0, number - 1);

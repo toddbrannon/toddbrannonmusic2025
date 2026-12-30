@@ -1,6 +1,6 @@
 // "Your First 30 Days on Guitar" gift edition: the $29 digital gift card.
-// Sales page at /30days (/gift redirects there), download page at /gift/thanks (Stripe redirects there
-// after payment). The QR code on the card points at /first30, the sign-up page,
+// Sales page at /first30 (/gift redirects there), download page at /gift/thanks (Stripe redirects there
+// after payment). The QR code on the card points at /start30, the sign-up page,
 // which subscribes the recipient to the Kit form below. In Kit, a Visual
 // Automation (Joins a form → tag first30 → First 30 Days sequence) sends Lesson 1.
 
@@ -8,7 +8,7 @@
 export const FIRST30_CHECKOUT_URL = 'https://buy.stripe.com/3cI28s3hwbC3aUC7636kg05';
 
 /**
- * Kit form behind the /first30 sign-up page: the number in the address bar
+ * Kit form behind the /start30 sign-up page: the number in the address bar
  * while editing the form in Kit (app.kit.com/forms/designers/<ID>/edit).
  * Its incentive (confirmation) email must be off so Lesson 1 sends right away.
  */
@@ -20,7 +20,7 @@ export const SHOW_FIRST30_ON_HUB = true;
 export const FIRST30_PRICE = '$29';
 
 /** The short link printed on the card. */
-export const FIRST30_SHORT_LINK = 'toddbrannonmusic.com/first30';
+export const FIRST30_SHORT_LINK = 'toddbrannonmusic.com/start30';
 
 /** Static files the buyer downloads (public/first30-gift/). */
 export const FIRST30_FILES = {

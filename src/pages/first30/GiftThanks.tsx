@@ -7,7 +7,7 @@ import { FIRST30_FILES, FIRST30_SHORT_LINK } from '../../config/first30';
 import { eyebrow, focusRing, link, page, primaryButton, quietButton, serif } from './theme';
 
 // Stripe's Payment Link redirects here after payment. Not gated: the files
-// are low-stakes, and the lessons themselves are free at /first30 anyway.
+// are low-stakes, and the lessons themselves are open at /start30 anyway.
 
 const PAGE_TITLE = 'You’re in | Your First 30 Days on Guitar';
 
@@ -91,7 +91,7 @@ export default function GiftThanks() {
               <p className="mt-2 text-[#4A3F33]">
                 Tell me where to send your lessons. Lesson 1 arrives right away, then a new one every 3 days.
               </p>
-              <Link to="/first30" onClick={() => trackEvent('first30_self_start')} className={`${primaryButton} mt-4`}>
+              <Link to="/start30" onClick={() => trackEvent('first30_self_start')} className={`${primaryButton} mt-4`}>
                 Start Lesson 1
               </Link>
             </div>

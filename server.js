@@ -370,23 +370,23 @@ app.get('/together{/:channel}', (req, res) => {
   res.redirect(302, query ? `/guitar-together?${query}` : '/guitar-together');
 });
 
-// The First 30 Days sales page moved from /gift to /30days (Dec 30, 2026). Old
+// The First 30 Days sales page moved from /gift to /first30 (Dec 30, 2026). Old
 // links and shares keep working, with any tracking tags. /gift/thanks (where
 // Stripe sends buyers) is a separate page and stays put.
-app.get('/gift', (req, res) => {
+app.get(['/gift', '/30days'], (req, res) => {
   const at = req.originalUrl.indexOf('?');
-  res.redirect(301, `/30days${at === -1 ? '' : req.originalUrl.slice(at)}`);
+  res.redirect(301, `/first30${at === -1 ? '' : req.originalUrl.slice(at)}`);
 });
 
-// toddbrannonmusic.com/first30 is the QR code and link printed on the First 30
+// toddbrannonmusic.com/start30 is the QR code and link printed on the First 30
 // Days gift card. It is the sign-up page itself (a React route that posts to the
 // Kit form set in src/config/first30.ts), so the printed card never depends on
 // a Kit-hosted URL.
 
-// /first30 (sign-up) and /first30/1 … /first30/10 (the lesson pages the emails
+// /start30 (sign-up) and /first30/1 … /first30/10 (the lesson pages the emails
 // link to) are React routes. Keep them out of search results; the SPA fallback
-// serves them.
-app.get(['/first30', '/first30/:lesson'], (req, res, next) => {
+// serves them. /first30 itself is the sales page and should be found.
+app.get(['/start30', '/first30/:lesson'], (req, res, next) => {
   res.set('X-Robots-Tag', 'noindex');
   next();
 });
@@ -440,19 +440,19 @@ const ROUTE_META = {
     description: 'Your weekly guitar lesson time is reserved.',
     noindex: true,
   },
-  '/30days': {
+  '/first30': {
     title: 'Your First 30 Days on Guitar: 10 video lessons, $29 | Todd Brannon Music',
     description:
       'Got a guitar? 10 short video lessons from Todd Brannon, emailed over 30 days, from tuning to your first real songs.',
     image: `${SITE_ORIGIN}/og/first30.jpg?v=4`,
-    canonical: `${SITE_ORIGIN}/30days`,
+    canonical: `${SITE_ORIGIN}/first30`,
   },
   '/gift/thanks': {
     title: 'Your gift is ready | Todd Brannon Music',
     description: 'Download your First 30 Days on Guitar gift card.',
     image: `${SITE_ORIGIN}/og/first30.jpg?v=4`,
     noindex: true,
-    canonical: `${SITE_ORIGIN}/30days`, // a shared link should preview and point at the sales page
+    canonical: `${SITE_ORIGIN}/first30`, // a shared link should preview and point at the sales page
   },
 };
 

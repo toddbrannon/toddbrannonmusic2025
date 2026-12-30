@@ -6,13 +6,13 @@ import { FIRST30_KIT_FORM_ID } from '../../config/first30';
 import { eyebrow, focusRing, link, page, primaryButton, serif } from './theme';
 import card360 from '../../assets/first30/cover-360.jpg';
 
-// toddbrannonmusic.com/first30: where the gift card's QR code and printed link
+// toddbrannonmusic.com/start30: where the gift card's QR code and printed link
 // land. Posts straight to the Kit form (as the Playbook form does); with the
 // form's incentive email off, Kit's automation sends Lesson 1 right away.
 
 type Status = 'idle' | 'submitting' | 'done' | 'error';
 
-const PAGE_TITLE = 'Unwrap Lesson 1 | Your First 30 Days on Guitar';
+const PAGE_TITLE = 'Start Lesson 1 | Your First 30 Days on Guitar';
 
 const ERROR_MESSAGE =
   'Something went wrong. Please try again, or email todd@toddbrannonmusic.com and I’ll get you started.';

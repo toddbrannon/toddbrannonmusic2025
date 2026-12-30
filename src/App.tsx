@@ -79,13 +79,14 @@ function App() {
       <Route path="/playbook/check-email" element={<CheckEmail />} />
       <Route path="/playbook/download" element={<DownloadPage />} />
       {/* First 30 Days gift: sales page, then Stripe redirects to the downloads.
-          The card's QR code goes to /first30, the sign-up page (posts to Kit). */}
-      <Route path="/30days" element={<GiftLanding />} />
-      {/* The old sales page link. server.js redirects it too. */}
-      <Route path="/gift" element={<Navigate to="/30days" replace />} />
+          The card's QR code goes to /start30, the sign-up page (posts to Kit). */}
+      <Route path="/first30" element={<GiftLanding />} />
+      {/* Old sales page links. server.js redirects them too. */}
+      <Route path="/gift" element={<Navigate to="/first30" replace />} />
+      <Route path="/30days" element={<Navigate to="/first30" replace />} />
       <Route path="/gift/thanks" element={<GiftThanks />} />
       {/* Lesson pages the 10 emails link to; videos set in src/config/first30.ts */}
-      <Route path="/first30" element={<SignupPage />} />
+      <Route path="/start30" element={<SignupPage />} />
       <Route path="/first30/:lesson" element={<LessonPage />} />
       {/* The link-in-bio hub (placeholder until it's built). */}
       <Route path="/" element={<RootRoute />} />
