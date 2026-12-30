@@ -67,7 +67,7 @@ export const FIRST30_LESSONS: First30Lesson[] = [
     intro: 'Today you learn Em and G. Those two chords alone will get you into real songs.',
     assignment:
       'Play all 4 measures of the chord chart on your practice sheet 5 times, repeating without stopping as much as you can. Keep your strumming hand moving, all downstrokes, and let your fretting hand catch up. If you strum a bad-sounding chord a couple of times, that’s totally okay.',
-    youtubeId: '',
+    youtubeId: 'UsJyOZrVQiw',
     sheet: '/first30-sheets/First-30-Days-Lesson-2.pdf',
   },
   {
