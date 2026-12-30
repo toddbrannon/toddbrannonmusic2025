@@ -24,7 +24,7 @@ import {
 import portrait from '../assets/hub/todd-portrait-320.jpg';
 import cover800 from '../assets/playbook/page-01-800.jpg';
 import { FIRST30_PRICE, SHOW_FIRST30_ON_HUB } from '../config/first30';
-import first30Card from '../assets/first30/card-phone-360.jpg';
+import first30Card from '../assets/first30/cover-360.jpg';
 
 // The link-in-bio page Instagram points at. One centered column, mostly read
 // on phones. Same ground and accents as the Playbook pages.
@@ -205,7 +205,7 @@ export default function HubPage() {
                 <div className="flex gap-4">
                   <img
                     src={first30Card}
-                    alt="The First 30 Days on Guitar gift card."
+                    alt=""
                     width={360}
                     height={640}
                     loading="lazy"

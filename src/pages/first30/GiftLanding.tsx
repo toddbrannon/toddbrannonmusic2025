@@ -4,11 +4,11 @@ import SiteFooter from '../../components/SiteFooter';
 import { trackEvent } from '../../analytics';
 import { FIRST30_CHECKOUT_URL, FIRST30_LESSONS, FIRST30_PRICE } from '../../config/first30';
 import { eyebrow, link, page, primaryButton, serif } from './theme';
-import card360 from '../../assets/first30/card-phone-360.jpg';
-import card720 from '../../assets/first30/card-phone-720.jpg';
+import card360 from '../../assets/first30/cover-360.jpg';
+import card720 from '../../assets/first30/cover-720.jpg';
 import portrait from '../../assets/hub/todd-portrait-320.jpg';
 
-// Sales page for the $29 gift. Sells the worry (the guitar in the closet by
+// Sales page for the $29 course. Sells the worry (the guitar in the closet by
 // February), then the plan, then the button. Copy: the Gift Launch Kit doc.
 
 const PAGE_TITLE = 'Your First 30 Days on Guitar: 10 video lessons, $29 | Todd Brannon Music';
@@ -74,7 +74,7 @@ export default function GiftLanding() {
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
                 <BuyButton where="hero" />
-                <p className="text-sm text-[#4A3F33]">For you, or to give as a gift.</p>
+                <p className="text-sm text-[#4A3F33]">Giving it as a gift? You&rsquo;ll get a printable card too.</p>
               </div>
             </div>
             <div className="flex justify-center">
@@ -82,7 +82,7 @@ export default function GiftLanding() {
                 src={card720}
                 srcSet={`${card360} 360w, ${card720} 720w`}
                 sizes="(min-width: 1024px) 300px, 240px"
-                alt="The gift card: “A gift for you. Your First 30 Days on Guitar,” with a blurred QR code and the steps to start Lesson 1."
+                alt="Your First 30 Days on Guitar: 10 short video lessons with Todd Brannon, pictured in his studio with a guitar."
                 width={720}
                 height={1280}
                 loading="eager"
@@ -112,7 +112,7 @@ export default function GiftLanding() {
               This is <span className="italic text-[#8A6A2B]">that plan.</span>
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-[#4A3F33]">
-              A short video lesson lands in your inbox every few days for a month: what to play, how to practice, and what to do next. No searching YouTube. No guessing. Even when life gets busy, the next lesson shows up and pulls you back in. Giving it as a gift? You also get a printable card they scan to start.
+              A short video lesson lands in your inbox every few days for a month: what to play, how to practice, and what to do next. No searching YouTube. No guessing. Even when life gets busy, the next lesson shows up and pulls you back in.
             </p>
           </div>
         </section>

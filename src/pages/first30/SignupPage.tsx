@@ -4,7 +4,7 @@ import SiteFooter from '../../components/SiteFooter';
 import { trackEvent } from '../../analytics';
 import { FIRST30_KIT_FORM_ID } from '../../config/first30';
 import { eyebrow, focusRing, link, page, primaryButton, serif } from './theme';
-import card360 from '../../assets/first30/card-phone-360.jpg';
+import card360 from '../../assets/first30/cover-360.jpg';
 
 // toddbrannonmusic.com/first30: where the gift card's QR code and printed link
 // land. Posts straight to the Kit form (as the Playbook form does); with the
