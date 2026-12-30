@@ -55,7 +55,7 @@ export const FIRST30_LESSONS: First30Lesson[] = [
     heading: 'Unbox it, tune it, hold it',
     intro: 'Today is simple: get in tune, sit with the guitar the right way, and play a few clean notes.',
     assignment: 'Tune up and play each string 5 times, clean. See you in 3 days.',
-    youtubeId: '',
+    youtubeId: 'QUeoKoFyeCE',
   },
   {
     day: 4,
