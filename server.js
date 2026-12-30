@@ -493,13 +493,14 @@ if (fs.existsSync(distPath)) {
     }
   });
 
-  // The Playbook PDF under /playbook/*.pdf: keep search engines off the file
+  // The Playbook PDF under /playbook/*.pdf and the First 30 Days practice
+  // sheets under /first30-sheets/*.pdf: keep search engines off the file
   // itself (the landing page is the indexable thing) and let a re-exported PDF
   // reach people within an hour. express.static leaves Content-Type and
   // Cache-Control alone when they're already set, so these win.
   app.use((req, res, next) => {
     if (req.method === 'GET' || req.method === 'HEAD') {
-      if (/^\/playbook\/[^/]+\.pdf$/i.test(req.path)) {
+      if (/^\/(playbook|first30-sheets)\/[^/]+\.pdf$/i.test(req.path)) {
         res.set({
           'X-Robots-Tag': 'noindex',
           'Content-Type': 'application/pdf',

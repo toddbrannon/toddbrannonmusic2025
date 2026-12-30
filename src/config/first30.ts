@@ -44,6 +44,8 @@ export type First30Lesson = {
    * or after "youtu.be/". Leave it empty and the page shows "coming soon".
    */
   youtubeId: string;
+  /** Practice sheet PDF in public/first30-sheets/. Leave it out and no download button shows. */
+  sheet?: string;
 };
 
 // Each lesson email links to toddbrannonmusic.com/first30/<number>, the page
@@ -56,14 +58,17 @@ export const FIRST30_LESSONS: First30Lesson[] = [
     intro: 'Today is simple: get in tune, sit with the guitar the right way, and play a few clean notes.',
     assignment: 'Tune up and play each string 5 times, clean. See you in 3 days.',
     youtubeId: 'QUeoKoFyeCE',
+    sheet: '/first30-sheets/First-30-Days-Lesson-1.pdf',
   },
   {
     day: 4,
     title: 'Two chords your fingers can actually reach',
     heading: 'Your first 2 chords',
     intro: 'Today you learn Em and G. Those two chords alone will get you into real songs.',
-    assignment: 'Switch slowly between Em and G 20 times. Slow is fast.',
+    assignment:
+      'Play all 4 measures of the chord chart on your practice sheet 5 times, repeating without stopping as much as you can. Keep your strumming hand moving, all downstrokes, and let your fretting hand catch up. If you strum a bad-sounding chord a couple of times, that’s totally okay.',
     youtubeId: '',
+    sheet: '/first30-sheets/First-30-Days-Lesson-2.pdf',
   },
   {
     day: 7,

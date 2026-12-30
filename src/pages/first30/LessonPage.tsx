@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { PlayCircle } from 'lucide-react';
+import { Download, PlayCircle } from 'lucide-react';
 import SiteFooter from '../../components/SiteFooter';
 import { trackEvent } from '../../analytics';
 import { FIRST30_LESSONS } from '../../config/first30';
@@ -99,6 +99,17 @@ export default function LessonPage() {
             <div className="mt-8 rounded-xl border border-[#A07A35]/60 bg-[#FFFDF8] p-5 sm:p-6">
               <p className={eyebrow}>{isLast ? 'From here' : 'Your assignment'}</p>
               <p className="mt-2 text-lg leading-relaxed">{data.assignment}</p>
+              {data.sheet && (
+                <a
+                  href={data.sheet}
+                  download
+                  onClick={() => trackEvent('first30_sheet_download', { lesson: String(number) })}
+                  className={`${primaryButton} mt-5`}
+                >
+                  <Download className="h-5 w-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                  Download practice sheet (PDF)
+                </a>
+              )}
               {isLast && (
                 <a
                   href={LESSONS_EMAIL}
