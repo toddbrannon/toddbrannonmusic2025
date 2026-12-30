@@ -11,7 +11,7 @@ import { eyebrow, focusRing, link, page, primaryButton, quietButton, serif } fro
 
 const PAGE_TITLE = 'You’re in | Your First 30 Days on Guitar';
 
-const TEXT_MESSAGE = `Merry Christmas! Your gift: 30 days of guitar lessons from Todd Brannon. Open this to get Lesson 1: https://${FIRST30_SHORT_LINK}`;
+const TEXT_MESSAGE = `I got you a gift: 30 days of guitar lessons from Todd Brannon. Open this to get Lesson 1: https://${FIRST30_SHORT_LINK}`;
 
 const downloads = [
   {
@@ -167,7 +167,7 @@ export default function GiftThanks() {
               <a href="mailto:todd@toddbrannonmusic.com?subject=First%2030%20Days%20gift" className={link}>
                 Email me
               </a>{' '}
-              and I&rsquo;ll send the files directly. Merry Christmas. &mdash; Todd
+              and I&rsquo;ll send the files directly. &mdash; Todd
             </p>
           </div>
         </section>

@@ -433,20 +433,20 @@ const ROUTE_META = {
     title: 'Your First 30 Days on Guitar: 10 video lessons, $29 | Todd Brannon Music',
     description:
       'Got a guitar? 10 short video lessons from Todd Brannon, emailed over 30 days, from tuning to your first real songs. For you, or as a gift.',
-    image: `${SITE_ORIGIN}/og/first30.jpg?v=2`,
+    image: `${SITE_ORIGIN}/og/first30.jpg?v=3`,
     canonical: `${SITE_ORIGIN}/gift`,
   },
   '/gift/thanks': {
     title: 'Your gift is ready | Todd Brannon Music',
     description: 'Download your First 30 Days on Guitar gift card.',
-    image: `${SITE_ORIGIN}/og/first30.jpg?v=2`,
+    image: `${SITE_ORIGIN}/og/first30.jpg?v=3`,
     noindex: true,
     canonical: `${SITE_ORIGIN}/gift`, // a shared link should preview and point at the sales page
   },
   '/guitar-together': {
     title: "You've Always Wanted to Play Guitar | Guitar Together",
     description:
-      'An 8-week beginner guitar experience for adults in Old Town Lewisville. No experience necessary. Tuesday and Saturday groups starting in October.',
+      'An 8-week beginner guitar experience for adults in Old Town Lewisville. No experience necessary.',
     image: `${SITE_ORIGIN}/og/guitar-together.jpg`,
   },
 };

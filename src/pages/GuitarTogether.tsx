@@ -27,8 +27,8 @@ const stages = [
   },
   {
     weeks: 'Weeks 7–8',
-    title: 'Christmas & celebration',
-    copy: 'Learn approachable Christmas songs and finish the program playing music together.',
+    title: 'Put it all together',
+    copy: 'Bring your chords, rhythm and favorite songs together, and finish the program playing music as a group.',
   },
 ];
 
@@ -145,8 +145,7 @@ export default function GuitarTogether() {
               starting with basic chords and rhythm and quickly putting them together to play real songs.
             </p>
             <p>
-              And because we&rsquo;re heading into the holidays, we&rsquo;ll finish by learning a few
-              Christmas favorites together.
+              And we&rsquo;ll finish the eight weeks by playing full songs together as a group.
             </p>
           </div>
 
