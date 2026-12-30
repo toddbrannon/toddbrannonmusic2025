@@ -4,7 +4,7 @@ import toddStudioPortrait from './assets/live/ToddStudioInstructor.JPG';
 import InquiryForm from './InquiryForm';
 import CoachingInquiryForm from './CoachingInquiryForm';
 import RecentWork from './RecentWork';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { useScrollToHash } from './hooks/useScrollToHash';
 import GeneralContactForm from './GeneralContactForm';
 import PrivacyPolicy from './PrivacyPolicy';
@@ -271,24 +271,6 @@ function HomePage() {
             </div>
           </div>
 
-          {/* Row 2 — Guitar Together featured offer. The graphic carries all of its own copy
-              and CTA. The file has a navy frame around the card (card spans x 179–1742,
-              y 28–783 of 1920×819); the link box is sized to the card and clips that frame. */}
-          <Link
-            to="/guitar-together?source=todd-homepage"
-            data-testid="hero-cta-guitar-together"
-            className="relative mt-16 lg:mt-20 block w-full aspect-[1564/756] overflow-hidden rounded-[1.92%/3.97%] shadow-2xl transition-transform duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A84C] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0f172a]"
-          >
-            <img
-              src="/images/guitar-together-homepage.jpg"
-              alt="Guitar Together — 8-week beginner guitar classes for adults in Old Town Lewisville. Space limited."
-              width={1920}
-              height={819}
-              className="absolute max-w-none w-[122.76%] h-auto left-[-11.45%] top-[-3.70%]"
-              loading="eager"
-              decoding="async"
-            />
-          </Link>
         </div>
       </header>
 
@@ -325,25 +307,7 @@ function HomePage() {
             </p>
           </div>
 
-          <div className="bg-[#2A3E52] rounded-lg p-6 text-left mt-8">
-            <div className="text-xs font-light tracking-widest text-[#C9A84C] uppercase mb-2">Coming October 2026</div>
-            <h3 className="text-xl font-semibold text-[#C9A84C] mb-3">Not quite ready for private lessons?</h3>
-            <p className="text-gray-200 leading-relaxed mb-4">
-              I&rsquo;m putting together small group guitar classes for anyone who wants to learn in a
-              relaxed, no-pressure setting &mdash; no prior experience needed. Learn a few chords, play
-              some songs, and enjoy making music with other people.
-            </p>
-            <ul className="text-gray-200 space-y-2">
-              <li>&bull; Daytime classes for adults 55+ and homeschool students</li>
-              <li>&bull; A weekend class for working adults who can&rsquo;t get away during the week</li>
-            </ul>
-            <p className="text-sm text-gray-400 mt-4">
-              Full schedule and pricing are coming soon. Let me know you&rsquo;re interested and
-              you&rsquo;ll be the first to hear.
-            </p>
-          </div>
-
-          <p className="text-gray-200 mb-8">
+          <p className="text-gray-200 mt-8 mb-8">
             Spots are limited and scheduling changes often, so the fastest way to find out what&rsquo;s
             open is to ask.
           </p>
@@ -360,13 +324,6 @@ function HomePage() {
             >
               Inquire About Lessons
             </button>
-            <Link
-              data-testid="button-lessons-section-group"
-              to="/guitar-together"
-              className="inline-flex items-center justify-center py-3 px-6 rounded-lg text-sm font-light tracking-wide transition-colors bg-[#C9A84C] hover:bg-[#b8953d] text-[#1A2E42]"
-            >
-              Group Classes
-            </Link>
           </div>
         </div>
       </section>

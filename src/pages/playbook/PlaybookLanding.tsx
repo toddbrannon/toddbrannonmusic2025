@@ -426,7 +426,7 @@ export default function PlaybookLanding() {
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-[#555555]">
                 I'm Todd Brannon. I've played guitar for more than 30 years, on stages, in recording sessions and on worship
-                teams. I teach private lessons and group classes in Argyle and Lewisville, Texas. This playbook teaches the
+                teams. I teach private lessons in Argyle and Lewisville, Texas. This playbook teaches the
                 same ideas I use with my students every week.
               </p>
             </div>
@@ -473,7 +473,7 @@ export default function PlaybookLanding() {
             <p className="mt-10 text-sm text-gray-400">
               Looking for lessons in Argyle or Lewisville?{' '}
               <Link to="/music#lessons" className="font-semibold text-white underline underline-offset-2 hover:text-[#1DAA67]">
-                See lessons and classes →
+                See lessons →
               </Link>
             </p>
           </div>

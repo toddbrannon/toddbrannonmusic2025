@@ -362,6 +362,9 @@ const SHORT_LINKS = {
   email: 'utm_source=email&utm_medium=email&utm_campaign=guitar-together',
 };
 
+// Guitar Together is paused (Dec 30, 2026): old links and shares go to the home page.
+app.get('/guitar-together', (req, res) => res.redirect(302, '/'));
+
 app.get('/together{/:channel}', (req, res) => {
   const query = SHORT_LINKS[req.params.channel?.toLowerCase()];
   res.redirect(302, query ? `/guitar-together?${query}` : '/guitar-together');
@@ -442,12 +445,6 @@ const ROUTE_META = {
     image: `${SITE_ORIGIN}/og/first30.jpg?v=3`,
     noindex: true,
     canonical: `${SITE_ORIGIN}/gift`, // a shared link should preview and point at the sales page
-  },
-  '/guitar-together': {
-    title: "You've Always Wanted to Play Guitar | Guitar Together",
-    description:
-      'An 8-week beginner guitar experience for adults in Old Town Lewisville. No experience necessary.',
-    image: `${SITE_ORIGIN}/og/guitar-together.jpg`,
   },
 };
 

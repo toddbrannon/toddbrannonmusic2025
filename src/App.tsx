@@ -11,7 +11,6 @@ import CMAudio from './pages/confidentmusician/Audio';
 import HomePage from './HomePage';
 import PrivacyPolicy from './PrivacyPolicy';
 import Licensing from './pages/Licensing';
-import GuitarTogether from './pages/GuitarTogether';
 import HubPage from './pages/HubPage';
 import LessonBooked from './pages/LessonBooked';
 import PlaybookLanding from './pages/playbook/PlaybookLanding';
@@ -66,7 +65,9 @@ function App() {
       <Route path="/free-resources" element={<FreeResources />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       <Route path="/licensing" element={<Licensing />} />
-      <Route path="/guitar-together" element={<GuitarTogether />} />
+      {/* Paused Dec 30, 2026 to focus on First 30 Days and the 8-lesson pack. The page is kept in
+          src/pages/GuitarTogether.tsx: import it and use it here to bring it back. */}
+      <Route path="/guitar-together" element={<Navigate to="/" replace />} />
       {/* Retired: the Summer 2026 landing page. Redirect rather than render nothing. */}
       <Route path="/summer-2026" element={<Navigate to="/music#lessons" replace />} />
       {/* The original home page: hero, lessons, about, featured work, services, contact. */}

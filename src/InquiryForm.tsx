@@ -125,7 +125,6 @@ export default function InquiryForm({
 
   const interestOptions: ToggleOption[] = [
     { label: 'Guitar Lessons', value: 'guitar-lessons' },
-    { label: 'Group Classes', value: 'group-classes' },
     { label: 'Worship Team Prep', value: 'worship-prep' },
     { label: 'Home Recording (Logic Pro)', value: 'home-recording' },
     { label: 'Songwriting Coaching', value: 'songwriting' },
