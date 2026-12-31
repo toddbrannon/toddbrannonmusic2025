@@ -2,6 +2,8 @@
 // here; the page (src/pages/HubPage.tsx) reads them and hides what's empty.
 
 import coverInThisChaos from '../assets/hub/covers/in-this-chaos.jpg';
+import coverMastersPlan from '../assets/hub/covers/the-masters-plan-2023.jpg';
+import coverExcellentWay from '../assets/hub/covers/excellent-way.jpg';
 import cover26 from '../assets/hub/covers/26.jpg';
 import coverEnjoyTheRide from '../assets/hub/covers/enjoy-the-ride.jpg';
 import coverWithoutYou from '../assets/hub/covers/without-you.jpg';
@@ -55,6 +57,10 @@ export interface Release {
   /** Each button shows only when its URL is set. */
   spotify: string;
   appleMusic: string;
+  /** Which version it is, shown under the title. */
+  version?: string;
+  /** Single songs from this release worth linking straight to. */
+  songs?: { title: string; spotify: string; appleMusic: string }[];
 }
 
 export interface Artist {
@@ -62,22 +68,64 @@ export interface Artist {
   /** One line under the name. */
   blurb: string;
   tracks: Track[];
-  /** Optional streaming release card under the tracks. */
-  release?: Release;
+  /** Streaming release cards under the tracks, in order. */
+  releases: Release[];
 }
 
 export const ARTISTS: Artist[] = [
   {
     name: 'The Shake',
     blurb: 'The band I started with my cousin and two friends back in 1996',
-    release: {
-      kind: 'Album',
-      title: 'In This Chaos',
-      year: 1999,
-      cover: coverInThisChaos,
-      spotify: 'https://open.spotify.com/album/6nV9Sjp2BMS9w68olk4JHf',
-      appleMusic: 'https://music.apple.com/us/album/in-this-chaos/1705257577',
-    },
+    releases: [
+      {
+        kind: 'Single',
+        title: 'The Master’s Plan',
+        version: '2023 Stirred Up Version',
+        year: 2023,
+        cover: coverMastersPlan,
+        spotify: 'https://open.spotify.com/album/1Azz2rVvRWWxr4cjwWce8K',
+        appleMusic: 'https://music.apple.com/us/album/the-masters-plan-2023-stirred-up-version-single/1715338006',
+      },
+      {
+        kind: 'Single',
+        title: 'Excellent Way',
+        version: 'The Revival Beat Remix',
+        year: 2024,
+        cover: coverExcellentWay,
+        spotify: 'https://open.spotify.com/track/5HltOcl4DkoDnPTuUt1HeG',
+        appleMusic: 'https://music.apple.com/us/album/excellent-way-the-revival-beat-remix/1735443250?i=1735443251',
+      },
+      {
+        // Recorded in 1998, released on the 2024 single.
+        kind: 'Single',
+        title: 'Excellent Way',
+        version: 'The 1998 Planet Dallas Version',
+        year: 2024,
+        cover: coverExcellentWay,
+        spotify: 'https://open.spotify.com/track/7s7YobeaZQ02flpKCfCKQm',
+        appleMusic: 'https://music.apple.com/us/album/excellent-way-the-1998-planet-dallas-version/1735443250?i=1735443252',
+      },
+      {
+        kind: 'Album',
+        title: 'In This Chaos',
+        year: 1999,
+        cover: coverInThisChaos,
+        spotify: 'https://open.spotify.com/album/6nV9Sjp2BMS9w68olk4JHf',
+        appleMusic: 'https://music.apple.com/us/album/in-this-chaos/1705257577',
+        songs: [
+          {
+            title: 'The Master’s Plan (1999 original)',
+            spotify: 'https://open.spotify.com/track/1PJ74W1sbU7EfZPIVI7Igt',
+            appleMusic: 'https://music.apple.com/us/song/the-masters-plan/1705257585',
+          },
+          {
+            title: 'Excellent Way (1999 album version)',
+            spotify: 'https://open.spotify.com/track/0lvxrDwfdJimNMiFAkBRpA',
+            appleMusic: 'https://music.apple.com/us/song/excellent-way/1705257590',
+          },
+        ],
+      },
+    ],
     tracks: [
       { title: 'Enjoy the Ride', year: 2026, url: 'https://untitled.stream/library/track/HZnlUZuUedb1ozL0DYGgI', cover: coverEnjoyTheRide },
       { title: 'Without You', year: 2026, url: 'https://untitled.stream/library/track/bVtBQjCyPbBqIj2fGVOo6', cover: coverWithoutYou },
@@ -86,14 +134,16 @@ export const ARTISTS: Artist[] = [
   {
     name: 'HIAUTMSKI',
     blurb: 'My instrumental music alter ego',
-    release: {
-      kind: 'Single',
-      title: '26',
-      year: 2024,
-      cover: cover26,
-      spotify: 'https://open.spotify.com/album/2YRgwdRgjZi3Rx9VVfKEcK',
-      appleMusic: 'https://music.apple.com/us/album/26/1772098428',
-    },
+    releases: [
+      {
+        kind: 'Single',
+        title: '26',
+        year: 2024,
+        cover: cover26,
+        spotify: 'https://open.spotify.com/album/2YRgwdRgjZi3Rx9VVfKEcK',
+        appleMusic: 'https://music.apple.com/us/album/26/1772098428',
+      },
+    ],
     tracks: [
       { title: 'Early Light', year: 2026, url: 'https://untitled.stream/library/track/3Fd2i48bb9W5aklmv7Egw', cover: coverHiautmskiI },
       { title: '16', year: 2024, url: 'https://untitled.stream/library/track/rEDq7J2SK8RAhWa1v31Ej', cover: coverHiautmskiI },

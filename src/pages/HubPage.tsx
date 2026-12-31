@@ -31,6 +31,11 @@ import first30Card from '../assets/first30/cover-360.jpg';
 
 const PAGE_TITLE = 'Todd Brannon Music · Guitar Lessons, Music and a Free Playbook';
 
+const streamLinks = (r: { spotify: string; appleMusic: string }) =>
+  [
+    { label: 'Spotify', href: r.spotify },
+    { label: 'Apple Music', href: r.appleMusic },
+  ].filter((p) => p.href);
 const hit = (target: string) => () => trackEvent('hub_click', { target });
 
 const slug = (s: string) =>
@@ -395,13 +400,6 @@ export default function HubPage() {
               </h2>
               <div className="mt-4 space-y-6">
                 {ARTISTS.map((artist) => {
-                  const release = artist.release;
-                  const pills = release
-                    ? [
-                        { label: 'Spotify', href: release.spotify },
-                        { label: 'Apple Music', href: release.appleMusic },
-                      ].filter((p) => p.href)
-                    : [];
                   return (
                     <section key={artist.name} aria-labelledby={`artist-${slug(artist.name)}`}>
                       <h3 id={`artist-${slug(artist.name)}`} className="text-lg font-bold">
@@ -444,8 +442,13 @@ export default function HubPage() {
                           </li>
                         ))}
                       </ul>
-                      {release && pills.length > 0 && (
-                        <div className="mt-3 flex items-center gap-4 rounded-xl bg-[#1A1A1A] p-3 ring-1 ring-white/10">
+                      {artist.releases.map((release) => {
+                        const pills = streamLinks(release);
+                        const name = [release.title, release.version].filter(Boolean).join(' ');
+                        if (pills.length === 0) return null;
+                        return (
+                        <div key={name} className="mt-3 rounded-xl bg-[#1A1A1A] p-3 ring-1 ring-white/10">
+                          <div className="flex items-center gap-4">
                           {release.cover ? (
                             <img
                               src={release.cover}
@@ -468,9 +471,10 @@ export default function HubPage() {
                               {release.kind} · {release.year}
                             </p>
                             <p className="truncate text-lg font-bold">{release.title}</p>
+                            {release.version && <p className="text-sm text-gray-400">{release.version}</p>}
                             <ul
                               className="mt-2 flex flex-wrap gap-2"
-                              aria-label={`${artist.name}, ${release.title}, on streaming services`}
+                              aria-label={`${artist.name}, ${name}, on streaming services`}
                             >
                               {pills.map((p) => (
                                 <li key={p.label}>
@@ -478,7 +482,7 @@ export default function HubPage() {
                                     href={p.href}
                                     target="_blank"
                                     rel="noopener"
-                                    onClick={hit(slug(`${artist.name} ${p.label}`))}
+                                    onClick={hit(slug(`${artist.name} ${name} ${p.label}`))}
                                     className={pill}
                                   >
                                     {p.label}
@@ -488,8 +492,35 @@ export default function HubPage() {
                               ))}
                             </ul>
                           </div>
+                          </div>
+                          {release.songs && (
+                            <ul className="mt-3 divide-y divide-white/10 border-t border-white/10">
+                              {release.songs.map((song) => (
+                                <li key={song.title} className="pt-3 [&:not(:last-child)]:pb-3">
+                                  <p className="text-sm font-semibold">{song.title}</p>
+                                  <ul className="mt-2 flex flex-wrap gap-2" aria-label={`${song.title}, on streaming services`}>
+                                    {streamLinks(song).map((p) => (
+                                      <li key={p.label}>
+                                        <a
+                                          href={p.href}
+                                          target="_blank"
+                                          rel="noopener"
+                                          onClick={hit(slug(`${artist.name} ${song.title} ${p.label}`))}
+                                          className={pill}
+                                        >
+                                          {p.label}
+                                          <NewTab />
+                                        </a>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                         </div>
-                      )}
+                        );
+                      })}
                     </section>
                   );
                 })}
